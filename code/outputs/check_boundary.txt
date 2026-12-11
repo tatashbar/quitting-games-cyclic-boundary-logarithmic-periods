@@ -1,0 +1,66 @@
+$ python3 check_boundary.py
+-- centre n=4, u=0: n=4, s=0.200000, 0.200000, 0.200000, 0.200000
+   (a) actor indifferent: True; values >= 0: True; zero at own and next block: True; every-phase regret = 0
+   (b) cut into rows (N=2): regret 0; idle rows inserted: regret 0
+   (c) first block survival s_0+d: d=-1/100: regret 5.000e-02; d=-1/10000: regret 5.000e-04; d=0: regret 0; d=1/10000: regret 0; d=1/100: regret 0
+   (d) one later block perturbed: d=-1/1000: regret 2.000e-04; d=1/1000: regret 8.000e-04
+   (e) same cycle with u_i = 1/4: every-phase regret 0.200000 > 0: True
+   all claims as stated: True
+-- symmetric, favorable 4.159044, u=0: n=5, s=0.195000, 0.195000, 0.195000, 0.195000, 0.195000
+   (a) actor indifferent: True; values >= 0: True; zero at own and next block: True; every-phase regret = 0
+   (b) cut into rows (N=2): regret 0; idle rows inserted: regret 0
+   (c) first block survival s_0+d: d=-1/100: regret 5.128e-02; d=-1/10000: regret 5.128e-04; d=0: regret 0; d=1/10000: regret 0; d=1/100: regret 0
+   (d) one later block perturbed: d=-1/1000: regret 1.950e-04; d=1/1000: regret 8.050e-04
+   (e) same cycle with u_i = 1/4: every-phase regret 0.201250 > 0: True
+   all claims as stated: True
+-- symmetric, favorable 4.160532, u=0: n=6, s=0.194000, 0.194000, 0.194000, 0.194000, 0.194000, 0.194000
+   (a) actor indifferent: True; values >= 0: True; zero at own and next block: True; every-phase regret = 0
+   (b) cut into rows (N=2): regret 0; idle rows inserted: regret 0
+   (c) first block survival s_0+d: d=-1/100: regret 5.155e-02; d=-1/10000: regret 5.155e-04; d=0: regret 0; d=1/10000: regret 0; d=1/100: regret 0
+   (d) one later block perturbed: d=-1/1000: regret 1.940e-04; d=1/1000: regret 8.060e-04
+   (e) same cycle with u_i = 1/4: every-phase regret 0.201500 > 0: True
+   all claims as stated: True
+-- random sector game seed 1, u=0: n=4, s=0.198913, 0.199708, 0.200644, 0.199536
+   (a) actor indifferent: True; values >= 0: True; zero at own and next block: True; every-phase regret = 0
+   (b) cut into rows (N=2): regret 0; idle rows inserted: regret 0
+   (c) first block survival s_0+d: d=-1/100: regret 4.998e-02; d=-1/10000: regret 4.998e-04; d=0: regret 0; d=1/10000: regret 0; d=1/100: regret 0
+   (d) one later block perturbed: d=-1/1000: regret 1.986e-04; d=1/1000: regret 7.958e-04
+   (e) same cycle with u_i = 1/4: every-phase regret 0.200272 > 0: True
+   all claims as stated: True
+-- random sector game seed 2, u=0: n=4, s=0.200753, 0.199470, 0.198960, 0.199797
+   (a) actor indifferent: True; values >= 0: True; zero at own and next block: True; every-phase regret = 0
+   (b) cut into rows (N=2): regret 0; idle rows inserted: regret 0
+   (c) first block survival s_0+d: d=-1/100: regret 4.999e-02; d=-1/10000: regret 4.999e-04; d=0: regret 0; d=1/10000: regret 0; d=1/100: regret 0
+   (d) one later block perturbed: d=-1/1000: regret 2.002e-04; d=1/1000: regret 8.035e-04
+   (e) same cycle with u_i = 1/4: every-phase regret 0.200260 > 0: True
+   all claims as stated: True
+-- random sector game seed 1, u=0: n=5, s=0.195123, 0.194420, 0.194560, 0.195425, 0.194433
+   (a) actor indifferent: True; values >= 0: True; zero at own and next block: True; every-phase regret = 0
+   (b) cut into rows (N=2): regret 0; idle rows inserted: regret 0
+   (c) first block survival s_0+d: d=-1/100: regret 5.128e-02; d=-1/10000: regret 5.128e-04; d=0: regret 0; d=1/10000: regret 0; d=1/100: regret 0
+   (d) one later block perturbed: d=-1/1000: regret 1.948e-04; d=1/1000: regret 8.070e-04
+   (e) same cycle with u_i = 1/4: every-phase regret 0.201395 > 0: True
+   all claims as stated: True
+-- random sector game seed 2, u=0: n=5, s=0.195682, 0.194896, 0.194705, 0.194321, 0.195028
+   (a) actor indifferent: True; values >= 0: True; zero at own and next block: True; every-phase regret = 0
+   (b) cut into rows (N=2): regret 0; idle rows inserted: regret 0
+   (c) first block survival s_0+d: d=-1/100: regret 5.130e-02; d=-1/10000: regret 5.130e-04; d=0: regret 0; d=1/10000: regret 0; d=1/100: regret 0
+   (d) one later block perturbed: d=-1/1000: regret 1.961e-04; d=1/1000: regret 8.100e-04
+   (e) same cycle with u_i = 1/4: every-phase regret 0.201420 > 0: True
+   all claims as stated: True
+-- random sector game seed 1, u=0: n=6, s=0.195054, 0.193607, 0.194387, 0.193663, 0.193422, 0.192795
+   (a) actor indifferent: True; values >= 0: True; zero at own and next block: True; every-phase regret = 0
+   (b) cut into rows (N=2): regret 0; idle rows inserted: regret 0
+   (c) first block survival s_0+d: d=-1/100: regret 5.167e-02; d=-1/10000: regret 5.167e-04; d=0: regret 0; d=1/10000: regret 0; d=1/100: regret 0
+   (d) one later block perturbed: d=-1/1000: regret 1.946e-04; d=1/1000: regret 8.106e-04
+   (e) same cycle with u_i = 1/4: every-phase regret 0.201801 > 0: True
+   all claims as stated: True
+-- random sector game seed 2, u=0: n=6, s=0.192769, 0.194851, 0.194039, 0.193878, 0.194594, 0.194032
+   (a) actor indifferent: True; values >= 0: True; zero at own and next block: True; every-phase regret = 0
+   (b) cut into rows (N=2): regret 0; idle rows inserted: regret 0
+   (c) first block survival s_0+d: d=-1/100: regret 5.165e-02; d=-1/10000: regret 5.165e-04; d=0: regret 0; d=1/10000: regret 0; d=1/100: regret 0
+   (d) one later block perturbed: d=-1/1000: regret 1.941e-04; d=1/1000: regret 8.022e-04
+   (e) same cycle with u_i = 1/4: every-phase regret 0.201808 > 0: True
+   all claims as stated: True
+ALL BOUNDARY CHECKS PASS: True
+run time 1.5 s

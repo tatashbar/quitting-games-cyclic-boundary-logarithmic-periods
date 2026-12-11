@@ -1,0 +1,906 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Logarithmic Periods and an Exact Equilibrium Boundary in Cyclic Quitting Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\Never}{\mathsf{Never}}
+\newcommand{\hA}{\widehat A}
+\newcommand{\hz}{\widehat z}
+\newcommand{\hT}{\widehat T}
+\newcommand{\hG}{\widehat G}
+\newcommand{\hB}{\widehat B}
+\newcommand{\hQ}{\widehat Q}
+\newcommand{\hh}{\widehat h}
+\newcommand{\hPhi}{\widehat \Phi}
+
+\title{Logarithmic Periods and an Exact Equilibrium Boundary in Cyclic Quitting Games}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+We study undiscounted quitting games with $n\ge4$ players placed on a directed cycle. When player $i+1$ quits alone, player $i$ loses about $1$ relative to quitting alone itself; when any other player quits alone, $i$ gains about $25/6$; when $i$ quits together with $i+1$ and nobody else, $i$ receives a designated reward $u_i\in[0,3/10]$; every other joint quit is costly for the quitters. Each reward varies independently in an interval. If some player prefers quitting alone to perpetual continuation, an exact Nash equilibrium in independent strategies exists if and only if all designated rewards vanish. On that boundary we describe all exact equilibria: one player acts at a time, the players act in the cyclic order, and for every block of dates after the first the probability that it passes without a quit is determined by the table, through $n$ balance equations whose map is a contraction; this holds also among profiles that are not periodic. On a cube of games of radius $1/100$ around an explicit table there is no exact equilibrium, and the least period of a periodic profile with initial regret at most $\varepsilon$ is of order $\log(1/\varepsilon)$ for each fixed $n$: explicit profiles of period $n(N+1)$ have regret at most $(3/10)4^{-N}$ at every phase, and every profile that is periodic from the first date with period $K$ has initial regret at least $\kappa_nK^{-4}(545^2\cdot100^n)^{-K}$ with an explicit $\kappa_n>0$. The method of proof and the profiles of the upper bound are those of earlier parts of a series on quitting games, in which results of the same kind are proved for other classes of games.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quitting games; stochastic games; absorbing games; Nash equilibrium; exact equilibrium; approximate equilibrium; periodic profiles; regret.
+
+\noindent\textbf{JEL codes:} C72, C73.
+
+\section{Introduction}\label{sec:intro}
+
+In a quitting game each of finitely many players chooses at every date to continue or to quit. The game ends at the first date at which somebody quits, with rewards that depend on the set of players who quit at that date; if nobody ever quits, every player receives a fixed payoff. There is no discounting. The only history at which anybody acts is ``everybody has continued so far'', so a strategy is a sequence of quit probabilities, and an exact equilibrium in independent strategies is a profile of such sequences from which no player gains by a unilateral deviation. Such equilibria need not exist (\hyperlink{cite.solan2001}{Solan}, \hyperlink{cite.solan2001}{2001}), although approximate equilibria exist in several classes of games (\hyperlink{cite.solan1999}{Solan}, \hyperlink{cite.solan1999}{1999}; \hyperlink{cite.sv2001}{Solan and Vieille}, \hyperlink{cite.sv2001}{2001}; \hyperlink{cite.simon2007}{Simon}, \hyperlink{cite.simon2007}{2007}).
+
+This paper treats one family of games with $n\ge4$ players arranged on a directed cycle and asks three questions. For which games of the family is there an exact equilibrium? When there is one, what do all exact equilibria look like? When there is none, how long must the period of a periodic profile be for its regret to be at most $\varepsilon$?
+
+\paragraph{The games.} The players are the residues modulo $n$. Rewards are measured from each player's reward for quitting alone. When player $i+1$ quits alone, player $i$ receives about $-1$; when any player other than $i$ and $i+1$ quits alone, player $i$ receives about $L=25/6$. When $i$ quits together with $i+1$ and nobody else, $i$ receives the \emph{designated reward} $u_i\in[0,\frac3{10}]$; in every other joint quit a quitter receives about $-1$, and a player who continues while two or more others quit receives a small positive reward. Each of these rewards may vary independently in an interval (Definition~\ref{def:sector} and Table~\ref{tab:sector}); we call the resulting set of tables the \emph{sector} $\cS_n^0$, and $\cS_n$ the part of it in which some player prefers quitting alone to perpetual continuation. In the sector a solo quit of $i+1$ harms $i$, and any two players that are not neighbours on the cycle gain when the other quits alone. So the players are not arranged in a tournament, each player harms exactly one other, and no three players harm one another cyclically.
+
+\paragraph{The results.} Theorem~\ref{thm:boundary}: a game of $\cS_n$ has an exact equilibrium in independent strategies if and only if all designated rewards vanish, $u_i=0$ for every $i$. On this boundary all exact equilibria are described. At each date at most one player has a positive quit probability; the dates at which somebody may quit form infinitely many blocks of finitely many dates, each block belongs to one player, and the players of successive blocks follow the cyclic order $j,j+1,j+2,\dots$. Let $\sigma_b$ be the probability that nobody quits during block $b$. Then $\sigma_b=s^*_{j_b}$ for every block $b\ge2$, where $j_b$ is the player of block $b$ and $s^*\in(0,1)^n$ is the unique solution of $n$ balance equations, and the first block satisfies $s^*_{j_1}\le\sigma_1<1$. Conversely every such profile is an exact equilibrium, with regret zero at every date. The description holds among all profiles, periodic or not. Theorem~\ref{thm:cube}: on a cube of radius $\frac1{100}$ around an explicit table, in all $n2^n$ payoffs, no game has an exact equilibrium. Theorem~\ref{thm:upper}: for every table of $\cS_n^0$ and every $N\ge0$ the profile with the blocks of $s^*$, each cut into $N+1$ dates with geometrically growing quit masses, has period $n(N+1)$ and regret at most $\frac3{10}4^{-N}$ at every phase. Theorem~\ref{thm:lower}: for every game of the cube and every profile whose quit probabilities are periodic from the first date with period $K$, the regret $\varepsilon$ at the first date satisfies $\varepsilon\ge\kappa_nK^{-4}(545^2\cdot100^n)^{-K}$ with $\kappa_n=10^{-12}n^{-10}10^{-8n}$. Together (Corollary~\ref{cor:order}), for every game of the cube and $\varepsilon\le\kappa_n^2$, the least period of a periodic profile with regret at most $\varepsilon$ lies between $\log(1/\varepsilon)/(33.3+9.3n)$ and $n(\lceil\log_4\frac{3}{10\varepsilon}\rceil+1)$, whether the regret is taken at the first date or at every phase.
+
+\paragraph{What is new and what is not.} The kind of result is not new. Part~5 of a series on quitting games (\hyperlink{cite.atashbar2026c}{Atashbar}, \hyperlink{cite.atashbar2026c}{2026c}) proves, for another class of games (the forked class, in which one player harms several others), the absence of exact equilibrium on a set of games with nonempty interior for every $n\ge3$, a lower bound of order $\log(1/\varepsilon)$ on the period of every periodic profile with regret $\varepsilon$ at the first date, with an all-phase bound of the same form $\delta\ge c\,m^{-4}\gamma^{-m}$ as ours, the matching upper bound, and an exact equilibrium if and only if certain pair rewards vanish along a cycle. The method of Section~\ref{sec:exact}, a loss that grows by a factor $1+\eta h$ from date to date and the impossibility of changing the active player, is the method of the proof of Theorem~2 of Part~1 (\hyperlink{cite.atashbar2026a}{Atashbar}, \hyperlink{cite.atashbar2026a}{2026a}), extended in Part~5. The lower bound of Section~\ref{sec:lower} follows the scheme of the lower bound of Part~5. The profiles of the upper bound are the balanced block profiles with geometric subdivision of Part~2 (\hyperlink{cite.atashbar2026b}{Atashbar}, \hyperlink{cite.atashbar2026b}{2026b}), with $n$ blocks in place of three. For $n=4$ and vanishing designated rewards, the existence of a periodic exact equilibrium follows from Theorem~1 of Part~8 (\hyperlink{cite.atashbar2026d}{Atashbar}, \hyperlink{cite.atashbar2026d}{2026d}). Public notes of E.~Gershuni state, for every four-player table with the sign pattern of our sector, the existence of approximate (uniform) equilibria (\hyperlink{cite.gershuni2026a}{Gershuni}, \hyperlink{cite.gershuni2026a}{2026a}), and, for another four-player table and tables near it, the absence of exact equilibrium together with a bound of order $\log(1/\varepsilon)$ on periods (\hyperlink{cite.gershuni2026b}{Gershuni}, \hyperlink{cite.gershuni2026b}{2026b}). What is new here is: the absence of exact equilibrium on an explicit set with nonempty interior for this cyclic class, for every $n\ge4$, where the results of Parts~1 and~5 do not apply; the lower bound of order $\log(1/\varepsilon)$ for all periodic profiles in the games of the raw cube $\cC_n$, with regret at the first date and with explicit constants; the $n$-block balance equations with their contraction, which give the upper bound of order $\log(1/\varepsilon)$ for every $n$, uniformly over the cube; and, on the boundary $u=0$, the equivalence together with the description of all exact equilibria, in which the block survivals after the first block are determined even among profiles that are not periodic. Section~\ref{sec:lit} gives the details of every credit.
+
+\paragraph{The proofs.} For Theorem~\ref{thm:boundary}, suppose that a profile is an exact equilibrium. Nobody quits with probability one at a reached date, so every date is reached and play ends with probability one. The largest loss $\max_i(-V_i)^+$ of the value vector $V$ is multiplied by at least $1+\frac2{33}h$ from one date to the next, where $h$ is the probability that play ends at the date, and a date with two or more possible quitters creates a loss; since the probabilities $h$ have an infinite sum, there is no loss, all values are nonnegative and at most one player is active at each date. A player who has just been active has value zero, so the next active player is the same player or its harmer $i+1$, and the switch to $i+1$ is possible only if $u_i=0$. The active player changes infinitely often, which proves necessity. On the boundary, the condition that each player has value zero at the start of its successor's block and again at the start of its own next block gives the balance equations for the block survivals; the balance map is a contraction on a box that contains every solution, which gives uniqueness for all blocks after the first, also for nonperiodic profiles. For Theorem~\ref{thm:lower} the same inequality is used with an error term for profiles that are only approximately optimal: losses are small at every phase, at most one quit probability per date is not small, the player with a large quit probability must change within a period, and after a change the quit probability of the large player is bounded by a quantity that grows at most by a factor $545$ per date. All constants are computed.
+
+\paragraph{Organization.} Section~\ref{sec:lit} describes the literature, the earlier parts of the series and the earlier public notes. Section~\ref{sec:model} defines the games, strategies, values and regret, block profiles and the balance equations, and states the results. Section~\ref{sec:exact} proves Theorem~\ref{thm:boundary}, Section~\ref{sec:cube} Theorem~\ref{thm:cube}, Section~\ref{sec:upper} Theorem~\ref{thm:upper} and Section~\ref{sec:lower} Theorem~\ref{thm:lower} and Corollary~\ref{cor:order}. Section~\ref{sec:code} describes the programs, and Section~\ref{sec:limits} lists what is not claimed.
+
+\section{Related literature and earlier work}\label{sec:lit}
+
+\paragraph{Published work.} \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}) gave a three-player game whose equilibrium play is cyclic: it has no stationary $\varepsilon$-equilibrium for small $\varepsilon$, and it has an equilibrium in which the players take turns, each quitting with probability $\frac12$ at its turn. Theorem~\ref{thm:boundary} describes all exact equilibria of a cyclic structure of the same kind for our family, with $n\ge4$ players and payoffs that need not be symmetric. \hyperlink{cite.solan1999}{Solan} (\hyperlink{cite.solan1999}{1999}) proved that every three-player absorbing game has an undiscounted equilibrium payoff, so that three-player quitting games have $\varepsilon$-equilibria for every $\varepsilon>0$. \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) introduced a family of three-player games obtained by perturbing the game of \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}); his Theorem~2.1 implies that these games have no exact equilibrium when the parameter is small and positive, and his Theorem~2.2 states, with a sketch of proof, that for such games the minimal period of a periodic $\delta$-equilibrium tends to infinity as $\delta\to0$; no rate is given. Theorems~\ref{thm:boundary} and~\ref{thm:lower} are statements of this kind for another family, with a rate. \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}) proved the existence of approximate equilibria of quitting games under conditions on the payoffs, and their paper contains a four-player example with an equilibrium of period two, which has no stationary equilibrium (\hyperlink{cite.sv2003}{Solan and Vieille}, \hyperlink{cite.sv2003}{2003}). \hyperlink{cite.simon2007}{Simon} (\hyperlink{cite.simon2007}{2007}) proved that a class of quitting games that he calls escape games have approximate equilibria. \hyperlink{cite.ss2020}{Solan and Solan} (\hyperlink{cite.ss2020}{2020}) relate quitting games to linear complementarity problems and prove that every quitting game has approximate equilibria when the players observe public sunspots; we use no public signal. \hyperlink{cite.akrs2024}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2024}{2024}) relate $\varepsilon$-equilibria for small $\varepsilon$ to absorption paths, and \hyperlink{cite.akrs2026}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2026}{2026}) characterize a set of subgame-perfect payoffs on paths along which one player at a time quits at a positive rate. The profiles of Theorems~\ref{thm:boundary} and~\ref{thm:upper} are discrete paths of this kind: at each date one player is active. We have not compared the conditions of these papers with our sector, and the existence of approximate equilibria for our games is not claimed as new.
+
+\paragraph{Earlier parts of this series.} Part~1 (\hyperlink{cite.atashbar2026a}{Atashbar}, \hyperlink{cite.atashbar2026a}{2026a}) has sufficient conditions for the absence of exact equilibrium for three-player tables with a cyclic structure and for $n\ge3$ players arranged in a tournament. The proof of its Theorem~2 shows that a date with two or more active players creates a negative value (Step~5), that negative values grow from date to date by a factor $1+\eta h$, where $h$ is the probability that the game ends at the date (Step~7), and that the active player cannot change (Step~9). Section~\ref{sec:exact} has the same three steps, with the growth factor $1+\frac2{33}h$ of Lemma~\ref{lem:min}; the new work is the treatment of the sets of active players in our sector. For $n\ge4$ the sector is not a tournament, because two players that are not neighbours on the cycle both gain when the other quits alone, so Part~1 does not apply.
+
+Part~2 (\hyperlink{cite.atashbar2026b}{Atashbar}, \hyperlink{cite.atashbar2026b}{2026b}) considers games that contain three players who harm one another cyclically, and periodic profiles with one block of dates for each of the three. Its Lemma~1 (balanced totals) gives in closed form the unique block totals for which each of the three players has value zero at the opening of its own block; its Lemma~3 (one quit decides) reduces regret to a single quit when every player is indifferent to continuing once; its Proposition~1 (regret of the geometric subdivision) shows, under its conditions (B1) to (B3), that the balanced profile with a geometric subdivision of each block, opening mass $4^{-N}$ and factor $4$, has period at most $3(N+1)$ and regret at most $\frac3{10}4^{-N}$ at every phase; its Remark~1 observes that the balanced profile with one date per block is an exact equilibrium when no player gains by quitting together with a player of the triangle; and its Proposition~3 computes the exact regret $4^{-(N+1)}$ at the centres of its balls. Its Proposition~2 is a lower bound on the number of dates of a block, for balanced three-block profiles only. The profiles of Theorem~\ref{thm:upper} are this construction with $n$ blocks: the block survivals are those of Proposition~\ref{prop:fixed} in place of the closed form of Lemma~1 of Part~2, and Lemma~\ref{lem:oneshot}, Proposition~\ref{prop:upper} and the remark on the centre in Section~\ref{sec:upper} correspond to Lemma~3, Proposition~1 and Proposition~3 of Part~2. The sufficiency half of Theorem~\ref{thm:boundary} corresponds to its Remark~1. For $n\ge4$ our table contains no three players who harm one another cyclically, so the three-block profiles of Part~2 do not exist here and its statements do not apply directly.
+
+Part~5 (\hyperlink{cite.atashbar2026c}{Atashbar}, \hyperlink{cite.atashbar2026c}{2026c}) treats the forked class, in which one player harms $n-2$ others. Its Theorem~1 states the absence of exact equilibrium on a set with nonempty interior for every $n\ge3$, with the proof of Part~1 extended to new sets of active players; its Theorem~2 gives periodic profiles of period at most $3+3\log_{50}(1/\varepsilon)$ with regret at most $\varepsilon$ at every phase, built from Part~2; its Theorem~3 gives a lower bound $c_*\log(1/\varepsilon)$ on the period of every profile that is periodic from the first date and has regret at most $\varepsilon$ at the first date, through an all-phase bound $\delta\ge c_1m^{-4}\gamma^{-m}$ (its Theorem~6.4); and its Theorem~4 states that a game has an exact equilibrium if and only if three pair rewards vanish along a cycle, with an equilibrium of period three. Its lower bound is proved by rounding small quit probabilities at $\sqrt\delta$, by an approximate form of the growth of the largest loss, by showing that at most one quit probability per date is large and that the large player changes within a period, and by passing to the first date at the cost of a reach probability; Section~\ref{sec:lower} follows this scheme. In Part~5 four constants of that proof are obtained by compactness and are not computed; in Section~\ref{sec:lower} every constant is explicit. Part~5 does not describe all exact equilibria on its boundary; Theorem~\ref{thm:boundary}(c) does this for our family.
+
+Part~8 (\hyperlink{cite.atashbar2026d}{Atashbar}, \hyperlink{cite.atashbar2026d}{2026d}) treats a class $\cC$ of games defined by three conditions on the matrix $M$ of solo rewards and on pair rewards: positive reciprocal sums $M_{ij}+M_{ji}>0$, a negative entry in every column, and no positive pair reward. Its Theorem~1 shows that if a sink component of the graph of harm has rank three or four, there is an exact equilibrium that is periodic from the first date. Our tables with $u\equiv0$ belong to $\cC$, the graph of harm is the directed $n$-cycle, and for $n=4$ the rank is at most four; so for $n=4$ the existence of a periodic exact equilibrium on the boundary is contained in Part~8, and Theorem~\ref{thm:boundary}(b) adds the description of all exact equilibria and the period four. For $5\le n\le50$ the rank is $n\ge5$ on the whole boundary (Remark~\ref{rem:rank}), and Part~8 does not apply. Part~8 also gives a nine-player game of rank five with an exact equilibrium but none that is periodic, and an explicit lower bound $\log(1/\varepsilon)/73$ on the least period for regret $\varepsilon\le e^{-400}$ in that game; in contrast, every boundary table of our sector has periodic exact equilibria of period $n$.
+
+Part~10 (\hyperlink{cite.atashbar2026e}{Atashbar}, \hyperlink{cite.atashbar2026e}{2026e}) treats a three-player game with cyclic solo quits in which the two quitters of a pair receive a common reward $a$; there the boundary goes the other way: for $a=0$ there is no exact equilibrium, and for $0<a\le\frac14$ there are exact equilibria, none of which is periodic. A paper on finite stopping calendars (\hyperlink{cite.atashbar2026f}{Atashbar}, \hyperlink{cite.atashbar2026f}{2026f}) bounds the deadline after which a profile may stop prescribing quits; for quitting games it records that deadlines of order $1/\varepsilon$ suffice and shows that in one game they cannot be shortened (its Proposition~7.1 and Corollary~7.2). Periods of infinite periodic profiles, as here, are a different object.
+
+\paragraph{Earlier public notes.} The public repository elazarg/UniformEquilibrium of E.~Gershuni contains notes on quitting games and a development in the proof assistant Lean. (1) The note \nolinkurl{math/exports/NO_MUTUALLY_NEGATIVE_SINGLETON_PAIR_UNIFORM_EQUILIBRIUM.md} (commit 5ecc8b8, 23 October 2026) states that every four-player quitting game in which no two players harm each other has a uniform-equilibrium payoff, whatever the rewards of sets of two or more players (\hyperlink{cite.gershuni2026a}{Gershuni}, \hyperlink{cite.gershuni2026a}{2026a}). Its Section~8 treats the sign pattern in which every player is harmed by exactly one other and the graph of harm is a directed four-cycle; this is the sign pattern of our sector for $n=4$. So the existence of approximate equilibria for $n=4$ was stated in that note, before this paper. The note says nothing about exact equilibria, periods or rates. (2) The note \nolinkurl{math/exports/ALL_FOUR_FIRST_QUITTERS_AND_UNBOUNDED_JOINT_DATES.md} (commit cead5ed, 18 November 2026) states, for one four-player table and an open family of tables near it, that there is no exact equilibrium, that periodic profiles with a bounded period have regret bounded away from zero, and that the least number of dates per period at which simultaneous quits are allowed is of order $\log(1/\varepsilon)$ for regret $\varepsilon$, also when no target payoff is fixed (\hyperlink{cite.gershuni2026b}{Gershuni}, \hyperlink{cite.gershuni2026b}{2026b}). Its table has another pattern of signs, with players who harm each other; it is an earlier statement of the same kind as Theorems~\ref{thm:cube} and~\ref{thm:lower}. (3) The note \nolinkurl{math/exports/NONMATCHING_PAIR_LIMIT_RETURN_UNIFORM_EQUILIBRIUM.md} (commit de17988, 17 November 2026) gives, for a four-player sign pattern with a pair of players who harm each other, uniform-equilibrium payoffs and an open set of tables without exact equilibria (\hyperlink{cite.gershuni2026c}{Gershuni}, \hyperlink{cite.gershuni2026c}{2026c}). (4) The note \nolinkurl{math/exports/ALL_FOUR_PLAYER_SINGLETON_PATHS_HAVE_A_FINITE_TEST.md} (commit fc597a1, 18 November 2026) gives, for four players, a finite test for paths in continuous time along which single players quit, among them cyclic paths on which three or four players take turns, and a uniform-equilibrium payoff whenever the test succeeds (\hyperlink{cite.gershuni2026e}{Gershuni}, \hyperlink{cite.gershuni2026e}{2026e}); the block profiles of Theorems~\ref{thm:boundary} and~\ref{thm:upper} for $n=4$ are discrete paths of this kind, and that note gives no period and no rate. (5) Notes on other four-player cyclic sign patterns, \nolinkurl{math/exports/LARGER_EIGENVALUE_SIGNED_FOUR_CYCLE_UNIFORM_PAYOFF.md} (commit 2a62955, 6 October 2026), \nolinkurl{math/exports/CYCLIC_FAVORITE_PAIRS_UNIFORM_EQUILIBRIUM.md} (commit 9b8112c, 15 November 2026) and \nolinkurl{math/exports/UNIFORM_EQUILIBRIUM_WHEN_PARTNERS_JOIN_A_FOUR_DATE_QUITTING_CYCLE.md} (commit 7a6de4a, 18 November 2026), treat cyclic four-player tables in which opposite players do not both gain, or neighbours harm each other in both directions, with uniform-equilibrium payoffs, and in the last one exact four-date equilibria when joining rewards are matched (\hyperlink{cite.gershuni2026d}{Gershuni}, \hyperlink{cite.gershuni2026d}{2026d}). These are related to the boundary of Theorem~\ref{thm:boundary}, for other sign patterns; none of them states our results. We have not verified the proofs of these notes; ours do not depend on them.
+
+\paragraph{What this paper adds.} For the cyclic sector $\cS_n$ with $n\ge4$ it adds: the absence of exact equilibrium on an explicit set with nonempty interior (Theorem~\ref{thm:boundary}(a) and Theorem~\ref{thm:cube}); on the raw cube $\cC_n$, the lower bound of order $\log(1/\varepsilon)$ on the period of every periodic profile with regret $\varepsilon$ at the first date, with explicit constants (Theorem~\ref{thm:lower}); the $n$-block balance equations with their contraction, which give the profiles of Theorem~\ref{thm:upper} for every $n$, uniformly over the cube; and, on the boundary $u\equiv0$, the equivalence and the description of all exact equilibria, with the block survivals after the first block determined among all profiles (Theorem~\ref{thm:boundary}(b), (c)). It does not add the method of the growing loss, which is that of Parts~1 and~5; the scheme of the lower bound, which is that of Part~5; the construction of the upper bound, which is that of Part~2; the existence of a periodic exact equilibrium on the boundary for $n=4$, which follows from Part~8; or the existence of approximate equilibria for $n=4$, which is stated in the note of 23 October 2026. Results of the same kind for other classes, an open set without exact equilibrium and periods of order $\log(1/\varepsilon)$, are in Part~5 and in the note of 18 November 2026.
+
+\section{Model and statements}\label{sec:model}
+
+\subsection{Games and the sector}\label{sec:games}
+
+Let $n\ge4$, and let the players be the residues $J=\Z_n$. At each date $t=1,2,\dots$ every player chooses Continue or Quit. If the set $S$ of players who quit at date $t$ is nonempty, the game ends and player $i$ receives $r_i(S)$. If nobody ever quits, player $i$ receives $d_i$. There is no discounting. Subtracting from all rewards of player $i$, including $d_i$, its reward for quitting alone changes no comparison of player $i$; we therefore assume $r_i(\{i\})=0$ for every $i$ (\emph{normalized} rewards).
+
+\begin{definition}[The sector]\label{def:sector}
+Let $L=\frac{25}6$. A normalized table belongs to $\cS_n^0$ if $d_i$ is finite for every $i$ and, for every $i\in J$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,topsep=3pt]
+\item $r_i(\{i+1\})=-m_i$ with $m_i\in[\frac{49}{50},\frac{51}{50}]$;
+\item $r_i(\{j\})\in[L-\frac1{50},L+\frac1{50}]$ for every $j\notin\{i,i+1\}$;
+\item $r_i(\{i,i+1\})=u_i\in[0,\frac3{10}]$;
+\item $r_i(S)\in[-\frac{11}{10},-\frac9{10}]$ for every $S\ni i$ with $|S|\ge2$ and $S\ne\{i,i+1\}$;
+\item $r_i(S)\in[\frac1{50},\frac1{10}]$ for every $S\not\ni i$ with $|S|\ge2$.
+\end{enumerate}
+Every entry is free in its interval, independently of all others; in particular $r_i(\{j\})$ may depend on $i$ and $j$. The table belongs to $\cS_n$ if moreover $d_k<0$ for at least one $k$. We call $u_i$ the \emph{designated reward} of $i$ and the face $u\equiv0$ the \emph{boundary}.
+\end{definition}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Outcome, for player $i$ & Normalized reward of $i$\\
+\midrule
+$i$ quits alone & $0$\\
+$i+1$ quits alone & $-m_i$, $m_i\in[\frac{49}{50},\frac{51}{50}]$\\
+another player $j\notin\{i,i+1\}$ quits alone & $L\pm\frac1{50}$, $L=\frac{25}6$\\
+$i$ and $i+1$ quit, nobody else & $u_i\in[0,\frac3{10}]$\\
+$i$ quits with others, in any other set & $[-\frac{11}{10},-\frac9{10}]$\\
+two or more others quit, $i$ continues & $[\frac1{50},\frac1{10}]$\\
+nobody ever quits & $d_i$ (in $\cS_n$: some $d_k<0$)\\
+\bottomrule
+\end{tabular}
+\caption{The sector $\cS_n^0$ of Definition~\ref{def:sector}. Every entry varies independently in its interval.}\label{tab:sector}
+\end{table}
+
+We write $\bar r=\max_{i,S}|r_i(S)|\le L+\frac1{50}<5$, and, for $\varnothing\ne S\not\ni i$,
+\begin{equation}\label{eq:Delta}
+\Delta_i(S)=r_i(S\cup\{i\})-r_i(S),
+\end{equation}
+the change of the reward of $i$ when it joins the set $S$ of quitters.
+
+\begin{definition}[The raw cube]\label{def:cube}
+The \emph{raw centre} is the (not normalized) table with own solo reward $0$, adverse solo reward $r_i(\{i+1\})=-1$, favourable solo reward $r_i(\{j\})=L$ for $j\notin\{i,i+1\}$, designated pair reward $r_i(\{i,i+1\})=\frac14$, reward $-1$ of a quitter in every other set of two or more quitters, reward $\frac3{50}$ of a player who continues while two or more others quit, and $d_i=-1$. The \emph{raw cube} $\cC_n$ is the set of games whose $n2^n$ payoffs (for every player, the $2^n-1$ nonempty sets of quitters and perpetual continuation) are each within $\frac1{100}$ of those of the raw centre.
+\end{definition}
+
+The raw cube has nonempty interior in the space of all payoff tables. Normalization subtracts the own solo reward, which lies within $\frac1{100}$ of $0$, so every normalized entry lies within $\frac1{50}$ of the corresponding entry of the raw centre; Section~\ref{sec:cube} shows that the cube lies in $\cS_n$, with $u_i\in[\frac{23}{100},\frac{27}{100}]$.
+
+\subsection{Strategies, values and regret}\label{sec:strategies}
+
+The only history at which a player acts at date $t$ is that everybody continued before $t$. A strategy of player $i$ is therefore a sequence $(p_i(t))_{t\ge1}$ in $[0,1]$, where $p_i(t)$ is the probability that $i$ quits at $t$ if the game has not ended before; equivalently, a probability law of the first date $\tau_i\in\N\cup\{\infty\}$ at which $i$ intends to quit. Players randomize independently; there is no correlation device and no public signal. A \emph{profile} $\bp=(p_i(t))_{i,t}$ is \emph{periodic with period $K$} if $p_i(t+K)=p_i(t)$ for all $i$ and all $t\ge1$; periodicity is required from the first date. The dates $1,\dots,K$ of a period are its \emph{phases}.
+
+For a profile $\bp$ and a date $t$, let $V_i(t)$ be the expected payoff of player $i$ when the game is started at date $t$ and all players follow $\bp$ from date $t$ on; this is defined for every $t$, reached or not. At date $t$ let $\pi_t(S)$ be the probability that exactly the set $S$ quits, and $\pi^{-i}_t(S)$ the same probability computed with $p_i(t)$ replaced by $0$. Put
+\[
+Q_i(t)=\sum_{S\not\ni i}\pi^{-i}_t(S)\,r_i(S\cup\{i\}),\qquad
+C_i(t)=\sum_{\varnothing\ne S\not\ni i}\pi^{-i}_t(S)\,r_i(S)+\pi^{-i}_t(\varnothing)\,V_i(t+1),
+\]
+the payoffs of quitting at $t$ and of continuing at $t$ and then following $\bp$. Then
+\begin{equation}\label{eq:VQC}
+V_i(t)=p_i(t)\,Q_i(t)+\bigl(1-p_i(t)\bigr)C_i(t),\qquad
+V_i(t)=\sum_{S\ne\varnothing}\pi_t(S)\,r_i(S)+\pi_t(\varnothing)\,V_i(t+1).
+\end{equation}
+The players with $p_j(t)>0$ are \emph{active} at $t$, and we write $A(t)$ for their set; a date with $A(t)=\varnothing$ is \emph{idle}, and then $V(t)=V(t+1)$. Let $h(t)=1-\prod_j(1-p_j(t))$ be the probability that the game ends at $t$ if it is reached, and $\rho(t)=\prod_{s<t}(1-h(s))$ the probability that date $t$ is reached; $t$ is \emph{reached} if $\rho(t)>0$.
+
+A \emph{deviation} of player $i$ from date $t$ is any strategy of $i$ for the game started at date $t$; the \emph{pure plans} are ``quit at date $T\ge t$'' and ``never quit''. The \emph{regret} of $\bp$ at date $t$ is
+\[
+\reg(t)=\max_{i\in J}\ \sup_{\text{deviations of }i}\bigl(\text{payoff of }i\text{ from date }t\text{ against }\bp_{-i}\bigr)-V_i(t)\ \ge0 .
+\]
+The \emph{initial regret} is $\reg(1)$. For a periodic profile of period $K$ the regret at a date depends only on its phase, and the \emph{every-phase regret} is $\max_{1\le t\le K}\reg(t)$. A profile is an \emph{exact equilibrium} if $\reg(1)=0$. The deviations are unrestricted: a deviator may quit at any date.
+
+\begin{lemma}[Deviations]\label{lem:dev}
+Let $\bp$ be any profile, $t$ a date and $i$ a player.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=1pt,topsep=3pt]
+\item The payoff of a deviation is the average of the payoffs of the pure plans, with the weights that the deviation gives to the dates and to never quitting; so the supremum in $\reg(t)$ may be taken over pure plans.
+\item $\bigl(1-p_i(t)\bigr)\bigl(Q_i(t)-C_i(t)\bigr)\le\reg(t)$ and $p_i(t)\bigl(C_i(t)-Q_i(t)\bigr)\le\reg(t)$.
+\item $\rho(t)\,\reg(t)\le\reg(1)$.
+\end{enumerate}
+In particular, if $\bp$ is an exact equilibrium and $t$ is reached, then $V_i(t)\ge Q_i(t)$ and $V_i(t)\ge C_i(t)$ for every $i$; hence $V_i(t)=Q_i(t)=C_i(t)$ if $0<p_i(t)<1$, $V_i(t)=C_i(t)$ if $p_i(t)=0$, and $V_i(t)=Q_i(t)$ if $p_i(t)=1$.
+\end{lemma}
+
+\begin{proof}
+(a) Against $\bp_{-i}$ the payoff of $i$ depends on its own strategy only through the law of its quit date, which is independent of the other players, and it is linear in that law; payoffs are bounded. (b) By \eqref{eq:VQC}, the gains of ``quit at $t$'' and of ``continue at $t$, then follow $\bp_i$'' over $V_i(t)$ are $(1-p_i(t))(Q_i(t)-C_i(t))$ and $p_i(t)(C_i(t)-Q_i(t))$; the second plan is a deviation, so (a) applies. (c) Let $i$ follow $\bp_i$ before date $t$ and then any pure plan from date $t$. Histories that end before $t$ give the same payoff as $\bp$; date $t$ is reached with probability $\rho(t)$, own quitting included; from date $t$ the continuation is the game started at $t$. The gain over $V_i(1)$ is $\rho(t)$ times the gain of the pure plan from date $t$, and it is at most $\reg(1)$. For an exact equilibrium and a reached date, (c) gives $\reg(t)=0$, and (b) gives $Q_i(t)\le C_i(t)$ if $p_i(t)<1$ and $C_i(t)\le Q_i(t)$ if $p_i(t)>0$; the rest follows from \eqref{eq:VQC}.
+\end{proof}
+
+\begin{lemma}[Floor]\label{lem:floor}
+For every table of $\cS_n^0$, every profile, every $i$ and every $t$: $Q_i(t)\ge-\frac{11}{10}\sum_{j\in A(t)\setminus\{i\}}p_j(t)$.
+\end{lemma}
+
+\begin{proof}
+$r_i(\{i\})=0$, and for $S\ne\varnothing$ the reward $r_i(S\cup\{i\})$ is $u_i\ge0$ or lies in $[-\frac{11}{10},-\frac9{10}]$. The probability that some opponent quits at $t$ is at most $\sum_{j\in A(t)\setminus\{i\}}p_j(t)$.
+\end{proof}
+
+When every player is indifferent between following the profile and continuing once, regret reduces to a single quit. The following lemma is Lemma~3 (one quit decides) of \hyperlink{cite.atashbar2026b}{Atashbar} (\hyperlink{cite.atashbar2026b}{2026b}), in the form needed here.
+
+\begin{lemma}[One quit decides]\label{lem:oneshot}
+Let $\bp$ be a profile, $i$ a player, $t_0$ a date and $\delta\ge0$. Assume that $V_i(t)=C_i(t)$ and $Q_i(t)\le V_i(t)+\delta$ for all $t\ge t_0$, that $\prod_{t\ge t_0}\pi^{-i}_t(\varnothing)=0$, and that $\sup_t|V_i(t)|<\infty$. Then for every $T\ge t_0$ the plan ``quit at $T$'' gains exactly $\Pi(t_0,T)\,(Q_i(T)-V_i(T))$ over $V_i(t_0)$, where $\Pi(t_0,T)=\prod_{t_0\le s<T}\pi^{-i}_s(\varnothing)$, and the plan ``never quit'' gains $0$. Hence the regret of player $i$ at $t_0$ equals $\max\bigl(0,\sup_{T\ge t_0}\Pi(t_0,T)(Q_i(T)-V_i(T))\bigr)\le\delta$.
+\end{lemma}
+
+\begin{proof}
+Write $a_i(s)=\sum_{\varnothing\ne S\not\ni i}\pi^{-i}_s(S)r_i(S)$, so that $C_i(s)=a_i(s)+\pi^{-i}_s(\varnothing)V_i(s+1)$. Iterating $V_i(s)=C_i(s)$ from $t_0$ to $T$ gives $V_i(t_0)=\sum_{t_0\le s<T}\Pi(t_0,s)a_i(s)+\Pi(t_0,T)V_i(T)$, while the plan ``quit at $T$'' pays $\sum_{t_0\le s<T}\Pi(t_0,s)a_i(s)+\Pi(t_0,T)Q_i(T)$. The plan ``never quit'' pays $\lim_T\sum_{t_0\le s<T}\Pi(t_0,s)a_i(s)+\Pi(t_0,\infty)d_i=\lim_T\bigl(V_i(t_0)-\Pi(t_0,T)V_i(T)\bigr)=V_i(t_0)$, because $\Pi(t_0,\infty)=0$ and $V_i$ is bounded. Lemma~\ref{lem:dev}(a) completes the proof.
+\end{proof}
+
+\subsection{Block profiles and the balance equations}\label{sec:blocks}
+
+\begin{definition}[Block profiles]\label{def:block}
+A profile is a \emph{block profile starting with $j_1$} if every date has at most one active player, there are infinitely many nonidle dates, and when the nonidle dates are listed in increasing order and grouped into maximal runs with the same active player, each run (a \emph{block}) has finitely many dates and the player of block $b=1,2,\dots$ is $j_b=j_1+b-1$. The \emph{survival} of block $b$ is $\sigma_b=\prod_t(1-p_{j_b}(t))$ over the dates $t$ of the block, and $t_b$ denotes its first date.
+\end{definition}
+
+So in a block profile the players act in the cyclic order $j_1,j_1+1,j_1+2,\dots$; idle dates may be inserted anywhere, finitely many between two nonidle dates. For a table of $\cS_n^0$ put $q=n-2$ and, for $j\in J$ and $x=(x_1,\dots,x_q)\in[0,1]^q$,
+\begin{equation}\label{eq:g}
+W_j(x)=\sum_{k=1}^{q}r_{j-1}(\{j+k\})\,(1-x_k)\prod_{l<k}x_l,\qquad g_j(x)=\frac{m_{j-1}}{m_{j-1}+W_j(x)} .
+\end{equation}
+In a block profile in which block $b$ belongs to $j$, $W_j(\sigma_{b+1},\dots,\sigma_{b+q})$ is the expected reward of the predecessor $j-1$ from the $q$ blocks that follow block $b$ and precede the next block of $j-1$; all of them belong to players who favour $j-1$. The \emph{balance equations} are
+\begin{equation}\label{eq:balance}
+s_j=g_j(s_{j+1},s_{j+2},\dots,s_{j+q})\qquad(j\in J),\qquad s\in(0,1)^n .
+\end{equation}
+They say that player $j-1$ has value zero both at the start of the block of $j$ and at the start of its own next block (Section~\ref{sec:clocks}). By Proposition~\ref{prop:fixed} they have exactly one solution $s^*$, it lies in $[\frac3{31},\frac{12}{31}]^n$, and it is the fixed point of a contraction. At the centre of the sector ($m_i=1$ and all favourable solo rewards equal to $L$) and for $n=4$, $s^*_j=\frac15$ for every $j$, since $L(\frac15+\frac1{25})=1$; for $n\ge5$ the coordinates of $s^*$ are in general irrational.
+
+\subsection{The results}\label{sec:results}
+
+\begin{mainthm}[The exact boundary]\label{thm:boundary}
+Let $n\ge4$ and let a table of $\cS_n^0$ be given, with the solution $s^*$ of \eqref{eq:balance}.
+\begin{enumerate}[label=\textup{(\alph*)},itemsep=2pt,topsep=3pt]
+\item If $d_k<0$ for some $k$ and the game has an exact equilibrium in independent strategies, then $u_i=0$ for every $i$.
+\item Let $u_i=0$ for every $i$. Every block profile, starting with any $j_1$, whose survivals satisfy $\sigma_b=s^*_{j_b}$ for every $b\ge2$ and $s^*_{j_1}\le\sigma_1<1$ is an exact equilibrium, and its regret is zero at every date. In particular the profile in which player $j$ quits with probability $1-s^*_j$ at the dates $t\equiv j+1\pmod n$ and nobody else quits is an exact equilibrium of period $n$, and so is every profile obtained from it by cutting its blocks into finitely many dates with positive quit probabilities and inserting finitely many idle dates.
+\item Let $u_i=0$ for every $i$ and $d_k<0$ for some $k$. Every exact equilibrium in independent strategies is a block profile as in (b).
+\end{enumerate}
+\end{mainthm}
+
+So on $\cS_n$ an exact equilibrium exists if and only if $u\equiv0$, and then the exact equilibria are exactly the profiles of (b). The survivals of all blocks after the first are determined by the table, among all profiles, periodic or not; the first block may carry less quit mass than its periodic value, but not more. Part~(b) does not use the payoffs $d_i$. For $n=4$, the existence of a periodic exact equilibrium on the boundary follows also from Theorem~1 of \hyperlink{cite.atashbar2026d}{Atashbar} (\hyperlink{cite.atashbar2026d}{2026d}) (Remark~\ref{rem:rank}).
+
+\begin{mainthm}[No exact equilibrium on the cube]\label{thm:cube}
+Let $n\ge4$. No game of the raw cube $\cC_n$ has an exact Nash equilibrium in independent strategies.
+\end{mainthm}
+
+The statement quantifies over all profiles, not only periodic ones. Theorem~\ref{thm:boundary}(a) gives more: no table of $\cS_n$ in which some designated reward is positive has an exact equilibrium.
+
+\begin{mainthm}[Logarithmic periods suffice]\label{thm:upper}
+Let $n\ge4$, let a table of $\cS_n^0$ be given and let $N\ge0$ be an integer. There is a periodic profile of period exactly $n(N+1)$, with one active player at each date, whose regret at every phase is at most
+\[
+\delta_N=\max_{i\in J}u_i\,\min\bigl(1-s^*_{i+1},4^{-N}\bigr)\ \le\ \tfrac3{10}\,4^{-N},
+\]
+and whose every-phase regret equals $\delta_N$. Consequently, for $0<\varepsilon\le\frac3{10}$ there is a periodic profile with regret at most $\varepsilon$ at every phase and period at most $n\bigl(\lceil\log_4\frac{3}{10\varepsilon}\rceil+1\bigr)$.
+\end{mainthm}
+
+The profile is the balanced block profile of \eqref{eq:balance} with a geometric subdivision of each block; the construction is that of Proposition~1 of \hyperlink{cite.atashbar2026b}{Atashbar} (\hyperlink{cite.atashbar2026b}{2026b}), with $n$ blocks. At the four-player centre of the cube the every-phase regret is exactly $4^{-(N+1)}$ for $N\ge1$ (Remark~\ref{rem:centre}).
+
+\begin{mainthm}[Logarithmic periods are needed]\label{thm:lower}
+Let $n\ge4$, let a game of the raw cube $\cC_n$ be given, and let $\bp$ be a profile that is periodic with period $K\ge1$ from the first date. Let $\varepsilon$ be its initial regret and $\delta$ its every-phase regret. With $\kappa_n=10^{-12}\,n^{-10}\,10^{-8n}$,
+\[
+\varepsilon\ \ge\ \kappa_n\,K^{-4}\,\bigl(545^{2}\cdot100^{n}\bigr)^{-K},\qquad
+\delta\ \ge\ \kappa_n\,K^{-4}\,545^{-2K}.
+\]
+\end{mainthm}
+
+The bound concerns the full Nash regret at the first date, over all deviations; the regret at later phases is not assumed small. It is proved for profiles that are periodic from the first date, and nothing is claimed for other profiles. The constants are what the proof gives and are crude.
+
+\begin{corollary}[The order of the least period]\label{cor:order}
+Let $n\ge4$ and let a game of $\cC_n$ be given. For $0<\varepsilon\le\kappa_n^2$ let $K_1(\varepsilon)$ be the least period of a periodic profile with initial regret at most $\varepsilon$, and $K_*(\varepsilon)$ the least period of a periodic profile with regret at most $\varepsilon$ at every phase. Then
+\[
+\frac{\log(1/\varepsilon)}{33.3+9.3\,n}\ \le\ K_1(\varepsilon)\ \le\ K_*(\varepsilon)\ \le\ n\Bigl(\Bigl\lceil\log_4\frac{3}{10\varepsilon}\Bigr\rceil+1\Bigr),
+\]
+with natural logarithms. In particular $K_1(\varepsilon)$ and $K_*(\varepsilon)$ are of order $\log(1/\varepsilon)$ as $\varepsilon\to0$, for each fixed $n$, uniformly over the cube.
+\end{corollary}
+
+The corollary is proved at the end of Section~\ref{sec:lower}. The ratio of the two bounds grows like $n^2$; the constants are not claimed to be close to optimal.
+
+\section{The exact boundary: proof of Theorem~\ref{thm:boundary}}\label{sec:exact}
+
+In Sections~\ref{sec:nocert} to~\ref{sec:necessity} the table is in $\cS_n$ and $\bp$ is an exact equilibrium in independent strategies. The architecture of the argument (no certain quitter, a loss created by two active players, growth of the loss, no change of the active player) is that of the proof of Theorem~2 of \hyperlink{cite.atashbar2026a}{Atashbar} (\hyperlink{cite.atashbar2026a}{2026a}) and of Theorem~1 of \hyperlink{cite.atashbar2026c}{Atashbar} (\hyperlink{cite.atashbar2026c}{2026c}); the sets of active players and the constants are those of our sector.
+
+\subsection{No certain quitter and absorption}\label{sec:nocert}
+
+\begin{lemma}[No certain quitter]\label{lem:nocert}
+At every reached date every player quits with probability less than one. Hence every date is reached.
+\end{lemma}
+
+\begin{proof}
+Let $t$ be reached and suppose $p_j(t)=1$; then the game ends at $t$. Let $i\notin\{j-1,j\}$, and let $S$ be a set of opponents of $i$ with $j\in S$. If $S=\{j\}$, then $r_i(S)\ge L-\frac1{50}>0$, because $j\notin\{i,i+1\}$, while $r_i(S\cup\{i\})=r_i(\{i,j\})\le-\frac9{10}$, because $\{i,j\}\ne\{i,i+1\}$. If $|S|\ge2$, then $r_i(S)\ge\frac1{50}>0>-\frac9{10}\ge r_i(S\cup\{i\})$. Since the opponents of $i$ quit in a set containing $j$ with probability one, $Q_i(t)<C_i(t)$, and Lemma~\ref{lem:dev} gives $p_i(t)=0$. So the opponents of $j-1$ quit exactly in the set $\{j\}$, and $Q_{j-1}(t)=u_{j-1}\ge0>-m_{j-1}=C_{j-1}(t)$; hence $p_{j-1}(t)=1$. Now the opponents of $j$ quit exactly in the set $\{j-1\}$; since $n\ge3$, $\{j-1,j\}\ne\{j,j+1\}$ and $j-1\notin\{j,j+1\}$, so $Q_j(t)=r_j(\{j-1,j\})\le-\frac9{10}$ and $C_j(t)=r_j(\{j-1\})\ge L-\frac1{50}$. Hence $p_j(t)=0$, a contradiction. Since $\rho(t+1)=\rho(t)\prod_j(1-p_j(t))$, induction shows that every date is reached.
+\end{proof}
+
+The comparisons in this proof are made for every set of quitters separately; they do not use continuation values.
+
+\begin{lemma}[Absorption]\label{lem:absorb}
+The game ends with probability one, $\sum_{t\ge t_0}h(t)=\infty$ for every $t_0$, and $|V_i(t)|\le\bar r$ for all $i$ and $t$.
+\end{lemma}
+
+\begin{proof}
+Let $\rho(\infty)=\lim_t\rho(t)$ and suppose $\rho(\infty)>0$. Since $1-x\le e^{-x}$, $\sum_t\sum_jp_j(t)<\infty$, so $p_j(t)\to0$ for every $j$. Given that date $t$ is reached, the game ends at some date $\ge t$ with probability $1-\rho(\infty)/\rho(t)\to0$, so $V_k(t)\to d_k$ for the player $k$ with $d_k<0$. By Lemma~\ref{lem:floor}, $\liminf_tQ_k(t)\ge0$. For large $t$ this gives $Q_k(t)>V_k(t)$ at a reached date, against Lemma~\ref{lem:dev}. So $\rho(\infty)=0$; as $\rho(t_0)>0$, also $\prod_{t\ge t_0}(1-h(t))=0$. If $h(t)\not\to0$, then $\sum_th(t)=\infty$; if $h(t)\to0$, then $-\log(1-h(t))\le2h(t)$ for large $t$, and again $\sum_{t\ge t_0}h(t)=\infty$. Finally, from every date the game ends with probability one, so $V_i(t)$ is an average of rewards $r_i(S)$.
+\end{proof}
+
+\subsection{Odds and the minimum payoff inequality}\label{sec:odds}
+
+Fix a date $t$, write $A=A(t)$, and write $V,V'$ for $V(t),V(t+1)$. By Lemma~\ref{lem:nocert} the odds $z_j=p_j(t)/(1-p_j(t))$ are finite and positive for $j\in A$. Put $T=\sum_{j\in A}z_j$, $G=\prod_{j\in A}(1+z_j)=1/(1-h(t))$ and $z^S=\prod_{j\in S}z_j$.
+
+\begin{lemma}[Odds identities]\label{lem:odds}
+For an active player $i$,
+\begin{equation}\label{eq:active}
+V_i'=\Phi_i:=\sum_{\varnothing\ne S\subseteq A\setminus\{i\}}z^S\,\Delta_i(S).
+\end{equation}
+For an inactive player $i$, $V_i'=G\,V_i-B_i$ with $B_i=\sum_{\varnothing\ne S\subseteq A}z^S\,r_i(S)$. The coefficients satisfy $\Delta_i(S)\le-\frac{23}{25}$ if $|S|\ge2$, $\Delta_i(\{j\})\le-\frac{757}{150}<-\frac{49}{10}$ if $j\ne i+1$, and $\Delta_i(\{i+1\})=u_i+m_i\in[\frac{49}{50},\frac{33}{25}]\subset(0,\frac75]$. Hence
+\begin{equation}\label{eq:Phibound}
+\Phi_i\ \le\ \tfrac75\,z_{i+1}\,\one[i+1\in A]-\tfrac{49}{10}\sum_{j\in A\setminus\{i,i+1\}}z_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With $G_{-i}=\prod_{j\in A\setminus\{i\}}(1+z_j)$ we have $\pi^{-i}_t(S)=z^S/G_{-i}$ for $S\subseteq A\setminus\{i\}$ and $\pi^{-i}_t(S)=0$ otherwise. Hence $G_{-i}Q_i=\sum_{S\subseteq A\setminus\{i\}}z^Sr_i(S\cup\{i\})$ and $G_{-i}C_i=\sum_{\varnothing\ne S\subseteq A\setminus\{i\}}z^Sr_i(S)+V_i'$. For active $i$, $Q_i=C_i$ by Lemmas~\ref{lem:dev} and~\ref{lem:nocert}, and the term $S=\varnothing$ of $Q_i$ is $r_i(\{i\})=0$; this gives \eqref{eq:active}. For inactive $i$, $V_i=C_i$ and $G_{-i}=G$. Coefficients: for $|S|\ge2$, $r_i(S\cup\{i\})\le-\frac9{10}$ and $r_i(S)\ge\frac1{50}$; for $j\ne i+1$, $r_i(\{i,j\})\le-\frac9{10}$ and $r_i(\{j\})\ge L-\frac1{50}$, and $-\frac9{10}-L+\frac1{50}=-\frac{757}{150}$; for $j=i+1$, $\Delta_i(\{i+1\})=u_i+m_i$. All terms with $|S|\ge2$ are negative, which gives \eqref{eq:Phibound}.
+\end{proof}
+
+Put $P=\max(0,-\min_kV_k)$ and $P'=\max(0,-\min_kV'_k)$, the largest loss at $t$ and at $t+1$.
+
+\begin{lemma}[Minimum payoff inequality]\label{lem:min}
+At every date, $P'\ge(1+\frac2{33}h(t))\,P$. If $|A(t)|\ge2$, then $P'>0$.
+\end{lemma}
+
+\begin{proof}
+By Lemmas~\ref{lem:dev} and~\ref{lem:floor}, and $p_j\le z_j$,
+\begin{equation}\label{eq:PT}
+V_k\ \ge\ Q_k\ \ge\ -\tfrac{11}{10}\,T\quad\text{for all }k,\qquad\text{so}\qquad P\le\tfrac{11}{10}\,T .
+\end{equation}
+Since $G=1/(1-h)\ge1+h$ and $\frac{35}{33}=1+\frac2{33}\ge1+\frac2{33}h$, it suffices in each case to show $P'\ge GP$ or $P'\ge\frac{35}{33}P$. Let $k=|A|$.
+
+\emph{$k=0$.} Then $h=0$ and $V'=V$.
+
+\emph{$k=1$, $A=\{j\}$.} $V_j=Q_j=r_j(\{j\})=0$ and $V_{j-1}\ge Q_{j-1}=p_ju_{j-1}\ge0$. If $P>0$, the minimum is attained at some $i\notin\{j-1,j\}$, which is inactive with $B_i=z_jr_i(\{j\})>0$; so $V_i'<GV_i=-GP$ and $P'\ge GP$.
+
+\emph{$k\ge3$.} Sum \eqref{eq:Phibound} over $i\in A$. The odds $z_j$ of $j\in A$ receive the coefficient $-\frac{49}{10}$ from each $i\in A\setminus\{j,j-1\}$, of which there are at least $k-2$, and at most $+\frac75$ from $i=j-1$ if $j-1\in A$. So
+\[
+\sum_{i\in A}(-V_i')\ \ge\ \Bigl(\tfrac{49}{10}(k-2)-\tfrac75\Bigr)T,\qquad
+\max_{i\in A}(-V_i')\ \ge\ \frac{\frac{49}{10}(k-2)-\frac75}{k}\,T\ \ge\ \tfrac76\,T,
+\]
+because $(\frac{49}{10}(k-2)-\frac75)/k=\frac{49}{10}-\frac{56}{5k}$ increases in $k$ and equals $\frac76$ at $k=3$. With \eqref{eq:PT}, $P'\ge\frac76T>0$ and $P'\ge\frac{7/6}{11/10}P=\frac{35}{33}P$.
+
+\emph{$k=2$, $A=\{r,s\}$, with $s\ne r+1$ and $r\ne s+1$.} By \eqref{eq:Phibound}, $V_r'\le-\frac{49}{10}z_s$ and $V_s'\le-\frac{49}{10}z_r$. With $M=\max(z_r,z_s)$: $P'\ge\frac{49}{10}M>0$, and $P\le\frac{11}{10}T\le\frac{11}5M$, so $P'\ge\frac{49}{22}P\ge\frac{35}{33}P$.
+
+\emph{$k=2$, $A=\{r,s\}$ with $s=r+1$} (the case $r=s+1$ is symmetric, and both cannot hold since $n\ge3$). Since $r\ne s+1$, $V_s'\le-\frac{49}{10}z_r$, so $P'\ge\frac{49}{10}z_r>0$. Further $V_r=Q_r=p_su_r\ge0$ and $V_s=Q_s=p_r\,r_s(\{r,s\})\ge-\frac{11}{10}z_r$. Let $P>0$, attained at $k_0$; then $k_0\ne r$. If $k_0=s$, then $P\le\frac{11}{10}z_r$ and $P'\ge\frac{49}{11}P$. Otherwise $k_0\notin\{r,s\}$ is inactive. If $B_{k_0}\ge0$, then $V_{k_0}'\le GV_{k_0}$ and $P'\ge GP$. If $B_{k_0}<0$: in $B_{k_0}=z_rr_{k_0}(\{r\})+z_sr_{k_0}(\{s\})+z_rz_sr_{k_0}(\{r,s\})$ the last reward is at least $\frac1{50}$, $r_{k_0}(\{s\})\ge L-\frac1{50}>4$ because $s\notin\{k_0,k_0+1\}$ (as $k_0\ne r$), and $r_{k_0}(\{r\})\ge-\frac{51}{50}$; so $4z_s<\frac{51}{50}z_r$. Then $P\le\frac{11}{10}(z_r+z_s)<\frac{11}{10}\cdot\frac{251}{200}z_r=\frac{2761}{2000}z_r$ and $P'\ge\frac{9800}{2761}P\ge\frac{35}{33}P$.
+\end{proof}
+
+\subsection{Single actors, switches and necessity}\label{sec:necessity}
+
+\begin{proposition}[Nonnegative values and single actors]\label{prop:single}
+For all $k$ and $t$, $V_k(t)\ge0$ and $|A(t)|\le1$.
+\end{proposition}
+
+\begin{proof}
+If $P(t_0)>0$ for some date $t_0$, Lemma~\ref{lem:min} gives $P(t)\ge P(t_0)\prod_{s=t_0}^{t-1}(1+\frac2{33}h(s))\ge P(t_0)\bigl(1+\frac2{33}\sum_{s=t_0}^{t-1}h(s)\bigr)$, which tends to infinity by Lemma~\ref{lem:absorb}, against $P\le\bar r$. So $P\equiv0$, and by the second statement of Lemma~\ref{lem:min} no date has two or more active players.
+\end{proof}
+
+\begin{proposition}[Switches]\label{prop:switch}
+Let $A(t)=\{i\}$. Then $V_i(t+1)=0$. There is a first date $t'>t$ with $A(t')\ne\varnothing$; it has $A(t')=\{j\}$ with $j\in\{i,i+1\}$, and $j=i+1$ is possible only if $u_i=0$.
+\end{proposition}
+
+\begin{proof}
+$V_i(t+1)=\Phi_i=0$, an empty sum, by \eqref{eq:active}. The date $t'$ exists since $\sum_sh(s)=\infty$, and $A(t')=\{j\}$ for some $j$ by Proposition~\ref{prop:single}. Idle dates do not change values, so $V_i(t')=0$. If $j\notin\{i,i+1\}$, then by \eqref{eq:VQC} and Proposition~\ref{prop:single}, $V_i(t')=p_j(t')r_i(\{j\})+(1-p_j(t'))V_i(t'+1)\ge p_j(t')(L-\frac1{50})>0$, a contradiction. If $j=i+1$, then $0=V_i(t')\ge Q_i(t')=p_{i+1}(t')u_i\ge0$, so $u_i=0$.
+\end{proof}
+
+\begin{proposition}[Infinitely many switches]\label{prop:inf}
+The active player changes infinitely often. Consequently $\bp$ is a block profile in the sense of Definition~\ref{def:block}, starting with some $j_1$, and $u_{j_b}=0$ for every $b$.
+\end{proposition}
+
+\begin{proof}
+Suppose that from some date $t_0$ on only one player $j$ is ever active. By Lemma~\ref{lem:absorb} the game ends with probability one after $t_0$, and then only $j$ quits; so $V_{j-1}(t_0)=r_{j-1}(\{j\})=-m_{j-1}<0$, against Proposition~\ref{prop:single}. So there are infinitely many maximal runs of nonidle dates with one active player, each with finitely many dates. By Proposition~\ref{prop:switch} the player of each run is the successor of the player of the previous run, and $u_{j_b}=0$ for every $b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}(a)]
+By Proposition~\ref{prop:inf} the players of successive blocks are $j_1,j_1+1,j_1+2,\dots$, so every $i\in J$ equals $j_b$ for some $b$, and $u_i=u_{j_b}=0$.
+\end{proof}
+
+\subsection{The balance map}\label{sec:balancemap}
+
+Put $\ell=\frac3{31}$, $\upsilon=\frac{12}{31}$ and $\cB=[\ell,\upsilon]^q$, with $q=n-2$ and $W_j,g_j$ as in \eqref{eq:g}.
+
+\begin{lemma}[The balance map]\label{lem:map}
+For every table of $\cS_n^0$ and every $j\in J$:
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=1pt,topsep=3pt]
+\item $(L-\frac1{50})(1-x_1)\le W_j(x)\le L+\frac1{50}$ for $x\in[0,1]^q$;
+\item $g_j(x)\ge\frac{147}{775}>\ell$ for $x\in[0,1]^q$, and $g_j(x)\le\frac{4743}{16561}<\upsilon$ if $x_1\le\upsilon$;
+\item $|g_j(x)-g_j(y)|\le\lambda\max_k|x_k-y_k|$ for $x,y\in\cB$, with $\lambda=\frac{1379103138}{5094671875}<0.271$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $\sum_{k=1}^q(1-x_k)\prod_{l<k}x_l=1-\prod_{l\le q}x_l\in[1-x_1,1]$, and every $r_{j-1}(\{j+k\})$ with $1\le k\le q$ lies in $[L-\frac1{50},L+\frac1{50}]$, because $j+k\notin\{j-1,j\}$.
+
+(ii) $g_j$ increases in $m_{j-1}$ and decreases in $W_j$. So $g_j\ge\frac{49/50}{49/50+L+1/50}=\frac{147}{775}$, and, if $x_1\le\upsilon$, $g_j\le\frac{51/50}{51/50+(L-1/50)(1-\upsilon)}=\frac{4743}{16561}$.
+
+(iii) Write $r_{j-1}(\{j+k\})=L+e_k$ with $|e_k|\le\frac1{50}$, so that $W_j=L(1-\prod_lx_l)+E(x)$ with $E(x)=\sum_ke_k(1-x_k)\prod_{l<k}x_l$. On $\cB$, $|\partial_k\,L\prod_lx_l|=L\prod_{l\ne k}x_l\le L\upsilon^{q-1}$, and
+\[
+\partial_kE=-e_k\prod_{l<k}x_l+\prod_{l<k}x_l\sum_{k'>k}e_{k'}(1-x_{k'})\prod_{k<l<k'}x_l,\qquad |\partial_kE|\le\tfrac1{50}\upsilon^{k-1}\Bigl(1+1-\prod_{l>k}x_l\Bigr)\le\tfrac2{50}\upsilon^{k-1}.
+\]
+Hence $\sum_k|\partial_kW_j|\le Lq\upsilon^{q-1}+\frac{2/50}{1-\upsilon}\le2L\upsilon+\frac{2/50}{1-\upsilon}$, because $q\upsilon^{q-1}$ is nonincreasing in $q\ge2$ for $\upsilon\le\frac23$ (the ratio of consecutive terms is $\frac{q+1}{q}\upsilon\le\frac32\upsilon\le1$). Since $\partial_kg_j=-m_{j-1}\partial_kW_j/(m_{j-1}+W_j)^2$ and, by (i), $m_{j-1}+W_j\ge\frac{49}{50}+(L-\frac1{50})(1-\upsilon)$ on $\cB$,
+\[
+\sum_k|\partial_kg_j|\le\frac{\frac{51}{50}\bigl(2L\upsilon+\frac{2/50}{1-\upsilon}\bigr)}{\bigl(\frac{49}{50}+(L-\frac1{50})(1-\upsilon)\bigr)^2}=\frac{1379103138}{5094671875}=\lambda .
+\]
+$\cB$ is convex, so the mean value theorem along the segment from $y$ to $x$ gives (iii).
+\end{proof}
+
+\begin{proposition}[The periodic balance]\label{prop:fixed}
+For every table of $\cS_n^0$, the map $\Gamma:[\ell,\upsilon]^n\to[\ell,\upsilon]^n$, $\Gamma(s)_j=g_j(s_{j+1},\dots,s_{j+q})$, is a contraction of ratio $\lambda$ in the supremum norm and has a unique fixed point $s^*$. Every solution $s\in(0,1)^n$ of the balance equations \eqref{eq:balance} equals $s^*$.
+\end{proposition}
+
+\begin{proof}
+$\Gamma$ maps the box into itself by Lemma~\ref{lem:map}(ii) and is a $\lambda$-contraction by Lemma~\ref{lem:map}(iii); the contraction principle gives $s^*$. Let $s\in(0,1)^n$ solve \eqref{eq:balance}. Then $s_j\ge\ell$ for every $j$ by Lemma~\ref{lem:map}(ii). Suppose $s_j>\upsilon$ for some $j$. From $s_j(m_{j-1}+W_j)=m_{j-1}$ and Lemma~\ref{lem:map}(i),
+\[
+(L-\tfrac1{50})(1-s_{j+1})\le W_j=m_{j-1}\frac{1-s_j}{s_j}<\frac{51}{50}\cdot\frac{1-s_j}{\upsilon},
+\]
+so that
+\begin{equation}\label{eq:ratio}
+1-s_{j+1}<\varrho\,(1-s_j),\qquad\varrho=\frac{51/50}{(L-1/50)\upsilon}=\frac{1581}{2488}<1 .
+\end{equation}
+Then $s_{j+1}>s_j>\upsilon$, and by induction $1-s_j=1-s_{j+n}<\varrho^n(1-s_j)$, a contradiction since $s_j<1$. So $s\in[\ell,\upsilon]^n$ and $s=s^*$.
+\end{proof}
+
+The vector $s\equiv1$ also satisfies $s_j=g_j(s_{j+1},\dots)$; it corresponds to the profile in which nobody ever quits and is excluded by the condition $s\in(0,1)^n$.
+
+\subsection{Exact clocks: proof of Theorem~\ref{thm:boundary}(b) and (c)}\label{sec:clocks}
+
+Let $\bp$ be a block profile starting with $j_1$, with survivals $\sigma_b\in(0,1)$ and first dates $t_b$. For a date $t$ of block $b$ let $c_t$ be the probability that $j_b$ quits at a date of block $b$ before $t$, given that $t_b$ is reached. Values are constant over idle dates, and
+\begin{equation}\label{eq:blockrec}
+V_k(t_b)=(1-\sigma_b)\,r_k(\{j_b\})+\sigma_b\,V_k(t_{b+1})\qquad(k\in J,\ b\ge1).
+\end{equation}
+
+\begin{lemma}[Values inside a block]\label{lem:inside}
+Let $t$ be a date of block $b$, $j=j_b$ and $c=c_t$. Then $V_j(t)=\frac{\sigma_b}{1-c}V_j(t_{b+1})$ and, for $k\ne j$,
+$V_k(t)=\frac{1-\sigma_b-c}{1-c}\,r_k(\{j\})+\frac{\sigma_b}{1-c}\,V_k(t_{b+1})$.
+\end{lemma}
+
+\begin{proof}
+Given that $t$ is reached, $j$ quits at one of the remaining dates of the block with probability $(1-\sigma_b-c)/(1-c)$, nobody else quits there, and $r_j(\{j\})=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}(c)]
+Let the table be in $\cS_n$ with $u\equiv0$, and let $\bp$ be an exact equilibrium. By Propositions~\ref{prop:single} and~\ref{prop:inf} it is a block profile starting with some $j_1$; each $\sigma_b$ lies in $(0,1)$, because each block is nonidle and has finitely many dates, all with quit probability less than one (Lemma~\ref{lem:nocert}). Let $b\ge2$ and $i=j_b-1=j_{b-1}$. By Proposition~\ref{prop:switch}, $V_i$ is zero at the date after the last date of block $b-1$, hence $V_i(t_b)=0$. The next block of $i$ is block $b+n-1$, and the blocks $b+1,\dots,b+q$ belong to the players $i+2,\dots,i-1$, all different from $i$ and $i+1$. At the first date $t_{b+n-1}$ of block $b+n-1$ player $i$ is the only active player, so $V_i(t_{b+n-1})=Q_i(t_{b+n-1})=r_i(\{i\})=0$. Iterating \eqref{eq:blockrec} from $t_b$ to $t_{b+n-1}$,
+\[
+0=-m_i(1-\sigma_b)+\sigma_b\,W_{j_b}(\sigma_{b+1},\dots,\sigma_{b+q}),\qquad\text{that is,}\qquad \sigma_b=g_{j_b}(\sigma_{b+1},\dots,\sigma_{b+q})\quad(b\ge2).
+\]
+By Lemma~\ref{lem:map}(ii), $\sigma_b\ge\ell$. If $\sigma_b>\upsilon$ for some $b\ge2$, the computation \eqref{eq:ratio} gives $1-\sigma_{b'+1}<\varrho(1-\sigma_{b'})$ and $\sigma_{b'+1}>\upsilon$ for all $b'\ge b$; then $\sum_{b'\ge b}(1-\sigma_{b'})<\infty$, so $\prod_{b'\ge b}\sigma_{b'}>0$ and the game does not end with probability one, against Lemma~\ref{lem:absorb}. Hence $\sigma_b\in[\ell,\upsilon]$ for all $b\ge2$. Let $\gamma=\sup_{b\ge2}|\sigma_b-s^*_{j_b}|\le\upsilon-\ell$. Since $j_{b+k}=j_b+k$ and $s^*_{j_b}=g_{j_b}(s^*_{j_b+1},\dots,s^*_{j_b+q})$, Lemma~\ref{lem:map}(iii) gives $|\sigma_b-s^*_{j_b}|\le\lambda\gamma$ for every $b\ge2$, so $\gamma\le\lambda\gamma$ and $\gamma=0$. Finally, for $i=j_1-1$ the first block of $i$ is block $n$, so $V_i(t_n)=0$, and \eqref{eq:blockrec} with $\sigma_b=s^*_{j_b}$ for $b\ge2$ gives $V_i(t_1)=-m_i(1-\sigma_1)+\sigma_1W_{j_1}(s^*_{j_1+1},\dots,s^*_{j_1+q})$. By Proposition~\ref{prop:single} this is nonnegative, which holds exactly when $\sigma_1\ge g_{j_1}(s^*_{j_1+1},\dots,s^*_{j_1+q})=s^*_{j_1}$.
+\end{proof}
+
+The determination of $\sigma_b$ for $b\ge2$ uses only the equilibrium conditions at the starts of blocks and the contraction; it does not assume that $\bp$ is periodic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}(b)]
+Let the table be in $\cS_n^0$ with $u\equiv0$ (no condition on $d$), and let $\bp$ be a block profile as in (b). We show, at every date $t$, with active player $j$ if $t$ is nonidle:
+(\textsc{v}) $V_k(t)\ge0$ for all $k$;
+(\textsc{a}) $V_j(t)=Q_j(t)=C_j(t)=0$;
+(\textsc{q}) $Q_k(t)\le0$ for every $k$ that is not active at $t$.
+
+The game ends with probability one under $\bp$, because the blocks $b\ge2$ have survival at most $\upsilon<1$; so $|V_k(t)|\le\bar r$. For $b\ge1$ put $y_b=V_{j_b}(t_{b+1})$, the value of the player of block $b$ at the start of the next block. The blocks $b+2,\dots,b+n-1$ belong to $j_b+2,\dots,j_b-1$, which are different from $j_b$ and $j_b+1$, and block $b+n$ is again a block of $j_b$. By \eqref{eq:blockrec}, then Lemma~\ref{lem:inside} at $t_{b+n}$ (with $c=0$),
+\[
+y_b=\bigl[\sigma_{b+1}\bigl(m_{j_b}+W_{j_{b+1}}(\sigma_{b+2},\dots,\sigma_{b+1+q})\bigr)-m_{j_b}\bigr]+\Bigl(\prod_{k=1}^{n-1}\sigma_{b+k}\Bigr)V_{j_b}(t_{b+n}),\qquad V_{j_b}(t_{b+n})=\sigma_{b+n}\,y_{b+n}.
+\]
+The bracket vanishes, because $b+1\ge2$ and $\sigma_{b+1}=s^*_{j_{b+1}}=g_{j_{b+1}}(\sigma_{b+2},\dots,\sigma_{b+1+q})$. Hence $|y_b|\le\upsilon^{n}|y_{b+n}|$ for every $b\ge1$, and iterating with $|y|\le\bar r$ gives $y_b=0$ for all $b$. By Lemma~\ref{lem:inside}, $V_j(t)=\frac{\sigma_b}{1-c_t}\,y_b=0$ at every date $t$ of a block of $j$, and the value of $j$ at the following date is $0$ as well (it is a later date of the block, or, through idle dates, $t_{b+1}$). Since $j$ is the only active player, $C_j(t)$ equals that following value, $0$, and $Q_j(t)=r_j(\{j\})=0$. This proves (\textsc{a}).
+
+For the predecessor $i=j-1$ at a date $t$ of block $b$: block $b+n-1$ is the next block of $i$, where its value is $0$ by (\textsc{a}), so \eqref{eq:blockrec} gives $V_i(t_{b+1})=W_{j}(\sigma_{b+1},\dots,\sigma_{b+q})$, and Lemma~\ref{lem:inside} gives
+\begin{equation}\label{eq:predvalue}
+V_i(t)=\frac{-m_i(1-\sigma_b-c_t)+\sigma_bW_j(\sigma_{b+1},\dots,\sigma_{b+q})}{1-c_t}=\frac{m_ic_t+\bigl(\sigma_b(m_i+W_j)-m_i\bigr)}{1-c_t}\ \ge\ \frac{m_ic_t}{1-c_t}\ \ge0,
+\end{equation}
+with $\sigma_b(m_i+W_j)=m_i$ for $b\ge2$, and $\sigma_1(m_i+W_j)\ge m_i$ because $\sigma_1\ge s^*_{j_1}=g_{j_1}(\sigma_2,\dots,\sigma_{1+q})$. For $k\notin\{j-1,j\}$: the players of blocks $b+1,b+2,\dots$ are $j+1,j+2,\dots$, and the first of them in $\{k,k+1\}$ is $k$ itself, because $j\notin\{k,k+1\}$. So between $t_{b+1}$ and the next block of $k$, where the value of $k$ is $0$ by (\textsc{a}), only players $j'\notin\{k,k+1\}$ quit, with $r_k(\{j'\})\ge L-\frac1{50}>0$; \eqref{eq:blockrec} gives $V_k(t_{b+1})\ge0$, and as $r_k(\{j\})>0$, Lemma~\ref{lem:inside} gives $V_k(t)\ge0$. Idle dates, including those before $t_1$, carry the value of the next nonidle date. This proves (\textsc{v}).
+
+For (\textsc{q}): at an idle date $Q_k=r_k(\{k\})=0$. At a date with active player $j$: $Q_{j-1}=p_j\,u_{j-1}=0$, and for $k\notin\{j-1,j\}$, $Q_k=p_j\,r_k(\{k,j\})<0$, because $\{k,j\}\ne\{k,k+1\}$.
+
+Now (\textsc{a}) and $p_k=0$ for inactive $k$ give $V_k(t)=C_k(t)$ for all $k$ and $t$, and (\textsc{v}), (\textsc{q}), (\textsc{a}) give $Q_k(t)\le V_k(t)$. If a player $k$ never quits, its opponents still end the game with probability one, because infinitely many blocks of other players have survival at most $\upsilon<1$. Lemma~\ref{lem:oneshot} with $\delta=0$, applied at every date $t_0$, shows that $\bp$ has regret $0$ at every date; in particular it is an exact equilibrium. The periodic profile of (b) and its refinements are block profiles with $\sigma_b=s^*_{j_b}$ for all $b$.
+\end{proof}
+
+\begin{remark}[Relation to Part~8]\label{rem:rank}
+On the boundary $u\equiv0$ every table of $\cS_n^0$ belongs to the class $\cC$ of \hyperlink{cite.atashbar2026d}{Atashbar} (\hyperlink{cite.atashbar2026d}{2026d}): the solo-reward matrix $M_{ij}=r_i(\{j\})$ has $M_{i,i+1}+M_{i+1,i}\ge L-\frac1{50}-\frac{51}{50}>0$ and positive sums for all other pairs, every column $j$ has the negative entry $M_{j-1,j}$, and no pair reward is positive. The graph of harm is the directed $n$-cycle, so the only sink component is $J$. For $n=4$ its rank is three or four, and Theorem~1 of that paper gives a periodic exact equilibrium; Theorem~\ref{thm:boundary}(b), (c) adds the period four and the description of all exact equilibria. For $n\ge5$ the matrix has rank $n$ on the whole boundary when $n\le50$, so that theorem does not apply. Indeed, at the centre of the sector $M$ is the circulant matrix with first row $(0,-1,L,\dots,L)$, which is normal, with eigenvalues $L(n-2)-1$ and $-(L+(1+L)\omega^k)$ for the $n$-th roots of unity $\omega^k\ne1$; all of them have modulus at least $1$, because $|L+(1+L)\omega^k|\ge(1+L)-L$. On the sector every entry of $M$ moves by at most $\frac1{50}$ and the diagonal stays zero, so the perturbation has spectral norm at most $\frac{n-1}{50}<1$ for $n\le50$, and the smallest singular value stays positive.
+\end{remark}
+
+\section{No exact equilibrium on the cube: proof of Theorem~\ref{thm:cube}}\label{sec:cube}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cube}]
+Let a game of $\cC_n$ be given. Normalization subtracts from all rewards of player $i$, and from $d_i$, its own solo reward, which lies within $\frac1{100}$ of $0$; every other raw entry lies within $\frac1{100}$ of its centre value. So every normalized entry lies within $\frac1{50}$ of the raw centre: $m_i\in[\frac{49}{50},\frac{51}{50}]$, favourable solo rewards in $[L-\frac1{50},L+\frac1{50}]$, $u_i\in[\frac{23}{100},\frac{27}{100}]\subset[0,\frac3{10}]$, rewards of a quitter in other sets of two or more in $[-\frac{51}{50},-\frac{49}{50}]\subset[-\frac{11}{10},-\frac9{10}]$, rewards of a player who continues while two or more quit in $[\frac1{25},\frac2{25}]\subset[\frac1{50},\frac1{10}]$, and $d_i\le-\frac{49}{50}<0$. Normalization changes no regret. So the normalized table lies in $\cS_n$ and every designated reward is positive, and Theorem~\ref{thm:boundary}(a) shows that there is no exact equilibrium.
+\end{proof}
+
+The proof of Theorem~\ref{thm:boundary}(a) excludes every profile, so the theorem holds for periodic and nonperiodic profiles alike. The programs of Section~\ref{sec:code} evaluate a few natural candidates at nine points of the cube (the one-date block cycle of the boundary, the profiles of Theorem~\ref{thm:upper} and constant symmetric profiles) and find positive regret for each; this illustrates the theorem and is not used in its proof.
+
+\section{Logarithmic periods suffice: proof of Theorem~\ref{thm:upper}}\label{sec:upper}
+
+The profile is the balanced block profile of Section~\ref{sec:clocks}, with each block cut into dates whose cumulative quit masses grow geometrically. This is the construction of Proposition~1 of \hyperlink{cite.atashbar2026b}{Atashbar} (\hyperlink{cite.atashbar2026b}{2026b}), there for three blocks with block totals in closed form, here for $n$ blocks with the block survivals of Proposition~\ref{prop:fixed}.
+
+\begin{proposition}[Geometric subdivision]\label{prop:upper}
+Let a table of $\cS_n^0$ be given (any $u_i\in[0,\frac3{10}]$, any $d$), with the solution $s^*$ of \eqref{eq:balance}, and let $N\ge0$ be an integer. Let $\bp^N$ be the periodic profile whose period consists of the blocks of the players $0,1,\dots,n-1$ in this order, where block $j$ has survival $s^*_j$ and the dates $r=1,\dots,R_j$ given by
+\[
+c_0=0,\qquad c_1=\min\bigl(1-s^*_j,4^{-N}\bigr),\qquad c_{r+1}=\min\bigl(1-s^*_j,4c_r\bigr),\qquad R_j=\min\{r:c_r=1-s^*_j\};
+\]
+player $j$ quits at the $r$-th date of its block with probability $(c_r-c_{r-1})/(1-c_{r-1})$ and all other players continue. Then $R_j=N+1$ for every $j$, so the period is $n(N+1)$, and the regret of $\bp^N$ at every date is at most
+\[
+\delta_N=\max_{i\in J}u_i\,\min\bigl(1-s^*_{i+1},4^{-N}\bigr)\ \le\ \tfrac3{10}\,4^{-N},
+\]
+with equality at the opening date of the block of $i+1$ for every $i$ attaining the maximum. So the every-phase regret of $\bp^N$ equals $\delta_N$.
+\end{proposition}
+
+\begin{proof}
+\emph{Dates.} $c_r=\min(1-s^*_j,4^{r-1-N})$. Since $1-s^*_j\in[\frac{19}{31},\frac{28}{31}]\subset(\frac14,1)$ by Proposition~\ref{prop:fixed}, the first $r$ with $4^{r-1-N}\ge1-s^*_j$ is $r=N+1$.
+
+\emph{Values.} $\bp^N$ is a block profile with $\sigma_b=s^*_{j_b}$ for all $b$, and its values do not involve $u$, because along its play at most one player quits at any date. The proof of (\textsc{v}) and (\textsc{a}) in Section~\ref{sec:clocks} did not use $u$; so all values are nonnegative, every active player has $V=Q=C=0$, and $V_k=C_k$ for every inactive $k$. At a date of block $j$ with mass $c=c_{r-1}$ before it and $c'=c_r$ after it, \eqref{eq:predvalue} gives $V_{j-1}=m_{j-1}\,c/(1-c)$.
+
+\emph{Quit payoffs.} At a date of block $j$: $Q_j=0=V_j$; for $k\notin\{j-1,j\}$, $Q_k=p_j\,r_k(\{k,j\})<0\le V_k$; and for $i=j-1$, $Q_i=u_i\,\frac{c'-c}{1-c}$, so
+\[
+Q_i-V_i=\frac{u_i(c'-c)-m_ic}{1-c}.
+\]
+At the opening date of the block ($c=0$) this is $u_ic_1=u_i\min(1-s^*_j,4^{-N})$. At a later date of the block $c>0$ and $c'\le4c$, so $u_i(c'-c)-m_ic\le(\frac3{10}\cdot3-\frac{49}{50})c=-\frac2{25}c<0$.
+
+\emph{Regret.} The opponents of every player have infinitely many blocks with survival at most $\upsilon<1$, values are bounded, and $V_k=C_k$ everywhere. Lemma~\ref{lem:oneshot} with $\delta=\delta_N$ gives regret at most $\delta_N$ at every date, and with $T=t_0$ it gives regret at least $u_ic_1$ at the opening date of the block of $j=i+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Proposition~\ref{prop:upper} gives the profile. For $0<\varepsilon\le\frac3{10}$ take $N=\lceil\log_4\frac{3}{10\varepsilon}\rceil\ge0$; then $\frac3{10}4^{-N}\le\varepsilon$ and the period is $n(N+1)$.
+\end{proof}
+
+\begin{remark}[The four-player centre]\label{rem:centre}
+At the centre of the cube for $n=4$ the normalized table has $m_i=1$, favourable solo rewards $L$ and $u_i=\frac14$, so $s^*\equiv\frac15$ and $\delta_N=\frac14\min(\frac45,4^{-N})$: $\delta_0=\frac15$ and $\delta_N=4^{-(N+1)}$ for $N\ge1$, attained at every opening date, with period $4(N+1)$. For $N=1,3,8,15$ this gives regret $\frac1{16},\frac1{256},\frac1{262144},\frac1{4294967296}$ with $8,16,36,64$ dates per period. The same values $4^{-(N+1)}$ at the centres of the balls of \hyperlink{cite.atashbar2026b}{Atashbar} (\hyperlink{cite.atashbar2026b}{2026b}) are its Proposition~3.
+\end{remark}
+
+\begin{remark}[Why one quit suffices here]\label{rem:oneshot}
+For a general profile the regret can exceed the largest gain from a single quit or a single continuation, because a deviation that continues at several dates collects the sum of the discounted gains. For the profiles of Theorem~\ref{thm:boundary}(b) and Proposition~\ref{prop:upper} every comparison with continuing once holds with equality, and the opponents end the game with probability one; Lemma~\ref{lem:oneshot} then reduces the regret to the gains of single quits, discounted by the probability that the quit date is reached. The regret at a date of $\bp^N$ that is not an opening is positive in general, since a player may continue until the next opening of its successor's block and quit there.
+\end{remark}
+
+\section{Logarithmic periods are needed: proof of Theorem~\ref{thm:lower}}\label{sec:lower}
+
+The proof follows the scheme of the lower bound of Part~5 (\hyperlink{cite.atashbar2026c}{Atashbar}, \hyperlink{cite.atashbar2026c}{2026c}, Section~6): small quit probabilities are rounded to zero at the level $\sqrt\delta$, the largest loss grows approximately as in Lemma~\ref{lem:min}, at most one quit probability per date is large, the large player changes within a period, and after a change the quit probability of the new player grows at most by a constant factor per date; finally the initial regret is passed to every phase at the cost of a reach probability. Here every constant is explicit. We first prove the bound for the every-phase regret (Theorem~\ref{thm:allphase}) and then pass to the initial regret.
+
+\subsection{Setting and numerical facts}\label{sec:lowsetting}
+
+Throughout this section $n\ge4$, the game belongs to the raw cube $\cC_n$, and we use its normalized table, which changes no regret. By Section~\ref{sec:cube}, for every $i$:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+$r_i(\{i\})=0$; & $r_i(\{i+1\})=-m_i$, $m_i\in[0.98,1.02]$;\\
+$r_i(\{k\})\in[4.14,4.19]$ for $k\notin\{i,i+1\}$; & $r_i(\{i,i+1\})=u_i\in[0.23,0.27]$;\\
+$r_i(S)\in[-1.02,-0.98]$ for $i\in S$, $|S|\ge2$, $S\ne\{i,i+1\}$; & $r_i(S)\in[0.04,0.08]$ for $i\notin S$, $|S|\ge2$;\\
+$d_i\in[-1.02,-0.98]$, &
+\end{tabular}
+\end{center}
+since $L-0.02>4.146$ and $L+0.02<4.187$. Hence every reward and every value lies in $[-1.02,4.19]$, and any two of them differ by at most $5.21$. The reward $r_i(S\cup\{i\})$ of quitting lies in $[-1.02,0.27]$ for every $S\not\ni i$. With $\Delta_i$ as in \eqref{eq:Delta},
+\begin{equation}\label{eq:coef}
+\Delta_i(\{i+1\})\in[1.21,1.29],\qquad \Delta_i(\{k\})\le-5.12\ \ (k\notin\{i,i+1\}),\qquad \Delta_i(S)\le-1.02\ \ (|S|\ge2),
+\end{equation}
+and $|\Delta_i(S)|\le5.21$ always; the second bound uses $r_i(\{i,k\})\le-0.98$, since $\{i,k\}$ is not the designated pair of $i$. For two players $i\ne k$, $r_i(\{k\})+r_k(\{i\})\ge4.14-1.02=3.12$.
+
+Let $\bp$ be periodic with period $K$. For a date $t$ we use the quantities of Section~\ref{sec:strategies}, write $V_i,V_i'$ for $V_i(t),V_i(t+1)$ when $t$ is fixed, and put $P_t=\max(0,-\min_iV_i(t))\in[0,1.02]$. We use Lemma~\ref{lem:dev} throughout; part~(b) is applied with the regret $\reg(t)$ of the date $t$.
+
+\subsection{Two preliminary lemmas}\label{sec:lowprelim}
+
+\begin{lemma}[No nearly certain quitter]\label{lem:A}
+Let $\bp$ be any profile and $t$ a date with $\reg(t)\le\delta_A:=1/(400n)$. Then $p_k(t)<0.99$ for every $k$.
+\end{lemma}
+
+\begin{proof}
+Suppose $p_j:=p_j(t)\ge0.99$, and write $\delta=\reg(t)$. The comparisons below are made for each set of quitters separately; the continuation value $V'$ enters only through $V'\in[-1.02,4.19]$.
+
+\emph{Players $i\notin\{j-1,j\}$.} If $j$ quits, continuing gives $r_i(S)$ with $j\in S\not\ni i$, which is at least $4.14$ if $S=\{j\}$ (as $j\ne i+1$) and at least $0.04$ otherwise, while quitting gives the reward of a set of two or more players that is not $\{i,i+1\}$, at most $-0.98$. If $j$ does not quit, continuing minus quitting is at least $-1.02-0.27=-1.29$. Hence $C_i-Q_i\ge0.99\cdot1.02-0.01\cdot1.29>0.99$, and Lemma~\ref{lem:dev}(b) gives $p_i(t)\le\delta/0.99\le1.02\,\delta$.
+
+\emph{Player $j-1$.} On the event $\cE$ that $j$ quits and every $k\notin\{j-1,j\}$ continues, quitting gives $u_{j-1}\ge0.23$ and continuing gives $-m_{j-1}\le-0.98$. Otherwise quitting minus continuing is at least $-1.02-4.19=-5.21$. Since $(n-2)\cdot1.02\,\delta\le0.0026$, $\Prob(\cE)\ge0.99\cdot0.9974>0.987$, so $Q_{j-1}-C_{j-1}\ge1.21\cdot0.987-5.21\cdot0.013>1$ and $1-p_{j-1}(t)\le\delta$.
+
+\emph{Player $j$.} On the event that $j-1$ quits and every $k\notin\{j-1,j\}$ continues, which has probability at least $1-\delta-0.0026\ge0.996$, continuing gives $r_j(\{j-1\})\ge4.14$ (since $j-1\ne j+1$ as $n\ge3$) and quitting gives $r_j(\{j-1,j\})\le-0.98$ (not the designated pair of $j$). Hence $C_j-Q_j\ge5.12\cdot0.996-1.29\cdot0.004>5.09$ and $p_j(C_j-Q_j)>5>\delta$, against Lemma~\ref{lem:dev}(b).
+\end{proof}
+
+\begin{lemma}[Absorption within a period]\label{lem:B}
+Let $\bp$ be periodic with period $K$, let $\Sigma=\sum_{t=1}^K\sum_kp_k(t)$ and $\Sigma_0=0.0039/n$. If $\reg(t)<0.09/n$ for one date $t$, then $\Sigma>\Sigma_0$. Consequently, from every date, play ends within the next $K$ dates with probability at least $h_0:=1-\exp(-\Sigma_0)\ge0.0038/n$; play ends with probability one; $\sum_{t=1}^Kh(t)\ge h_0$; and $\max_{k,t}p_k(t)\ge\Sigma_0/(nK)$.
+\end{lemma}
+
+\begin{proof}
+If $\Sigma=0$ nobody ever quits, $V_i=d_i\le-0.98$, and quitting at once gives $0$; so $\reg(t)\ge0.98$. Let $0<\Sigma\le\Sigma_0$ and $w_k=\Sigma^{-1}\sum_{s=1}^Kp_k(s)$. Consider one period, the $K$ dates from date $t$, and independent Bernoulli trials with the probabilities $p_k(s)$, sampled also after a success. Let $\cA$ be the event of at least one success and $\cE_k\subseteq\cA$ the event of exactly one success, by $k$. Then $\Prob(\cE_k)\ge w_k\Sigma(1-\Sigma)$, $\Prob(\cA)\le\Sigma$, $\Prob(\cA)\ge1-\exp(-\Sigma)\ge\Sigma-\Sigma^2/2$, and the probability that $k$ succeeds in the period is at most $w_k\Sigma$. On $\cA$ play ends in this period, with the set of players who succeed at the first date with a success; on $\cE_k$ this set is $\{k\}$. Periods repeat with the same law, so the final set of quitters has the law $\pi_\infty(S)=\Prob(\text{set}=S\mid\cA)$, and
+$w_k(1-\Sigma)\le\pi_\infty(\{k\})\le w_k/(1-\Sigma/2)\le w_k(1+\Sigma)$, while the sets of two or more players have total probability at most $\Sigma$. With $v_i=\sum_kw_kr_i(\{k\})$,
+\[|V_i(t)-v_i|\le4.19\sum_k|\pi_\infty(\{k\})-w_k|+4.19\,\Sigma\le8.4\,\Sigma.\]
+If $i$ never quits, the total probability of its opponents over a period is $\Sigma(1-w_i)$; if it is positive, the same argument with the weights $w_k/(1-w_i)$, $k\ne i$, shows that the payoff $N_i$ of never quitting satisfies $|N_i-v_i/(1-w_i)|\le8.4\,\Sigma$ (recall $r_i(\{i\})=0$). Quitting at once gives $Q_i(t)\ge-1.02\,\Sigma$.
+
+\emph{Case $w_j>0.9$ for some $j$.} For $i=j-1$, $v_i\le-0.98\,w_j+4.19(1-w_j)\le-0.463$, so $Q_i(t)-V_i(t)\ge0.463-9.42\,\Sigma\ge0.45$.
+
+\emph{Case $w_k\le0.9$ for all $k$.} Then $\sum_kw_k^2\le0.9$ and
+$\sum_iw_iv_i=\sum_{i<k}w_iw_k\bigl(r_i(\{k\})+r_k(\{i\})\bigr)\ge1.56\bigl(1-\sum_kw_k^2\bigr)\ge0.156$.
+Choose $i$ with $w_iv_i\ge0.156/n$; then $0<w_i\le0.9$, and the gain of never quitting is at least $w_iv_i/(1-w_i)-16.8\,\Sigma\ge0.156/n-0.0656/n>0.09/n$.
+
+In all cases $\reg(t)\ge0.09/n$, which proves $\Sigma>\Sigma_0$. For the consequences: the probability that play ends within a period is $1-\prod_{s,k}(1-p_k(s))\ge1-\exp(-\Sigma)\ge h_0$; $\sum_th(t)\ge1-\prod_t(1-h(t))$; $\Sigma_0-\Sigma_0^2/2\ge0.0038/n$; and $\Sigma$ is a sum of $nK$ terms.
+\end{proof}
+
+\subsection{Rounding}\label{sec:rounding}
+
+From here to Theorem~\ref{thm:allphase}, $\delta=\max_{1\le t\le K}\reg(t)$ is the every-phase regret, and we assume
+\begin{equation}\label{eq:smalldelta}
+\delta\le\delta_*:=\min\bigl(1/(400n),\,10^{-4}\bigr)\qquad(\text{so }\delta_*<0.09/n).
+\end{equation}
+We may also assume $\delta>0$, since $\delta=0$ would make $\bp$ an exact equilibrium, which Theorem~\ref{thm:cube} excludes. By Lemmas~\ref{lem:A} and~\ref{lem:B}, every $p_k(t)<0.99$, so the odds $p/(1-p)$ are at most $99$ and $1-p\ge0.01$; play ends with probability one; and $\sum_{t=1}^Kh(t)\ge h_0$. Put
+\[
+e=\sqrt\delta,\qquad E=n\,100^{2n}\,e .
+\]
+Then $\delta\le e/100$ and $ne\le E$.
+
+At a date $t$ let $\hA=\{k:p_k(t)\ge e\}$ (the \emph{retained} players) and $\hat p_k=p_k(t)\one[k\in\hA]$. Hats denote the quantities of the date computed with $\hat p$ in place of $p$: $\hz_k=\hat p_k/(1-\hat p_k)$, $\hT=\sum_{k\in\hA}\hz_k$, $\hG=\prod_{k\in\hA}(1+\hz_k)\le100^n$, $\hh=1-1/\hG$, $\hz^S=\prod_{k\in S}\hz_k$, $\hat\pi$, $\hat\pi^{-i}$ and $\hQ_i$. If the date is sampled with the same uniform variables for $p$ and $\hat p$, the sets of quitters differ with probability at most $\sum_{k\notin\hA}p_k(t)\le ne$; so for every function $f$ of the set of quitters with range at most $\Lambda$, the expectations of $f$ under $p$ and $\hat p$ differ by at most $\Lambda ne$.
+
+\begin{lemma}[Approximate identities]\label{lem:R}
+At every date:
+\begin{enumerate}[label=\textup{(I\arabic*)},itemsep=1pt,topsep=3pt]
+\item For every $i$: $V_i\ge\hQ_i-E$ and $\hQ_i\ge-1.02\,\hT$; hence $P_t\le1.02\,\hT+E$.
+\item For $i\in\hA$: $|V_i'-\hPhi_i|\le E$, where $\hPhi_i=\sum_{\varnothing\ne S\subseteq\hA\setminus\{i\}}\hz^S\Delta_i(S)$.
+\item For every $i$: $|V_i'-(\hG V_i-\hB_i)|\le E$, where $\hB_i=\sum_{\varnothing\ne S\subseteq\hA}\hz^S r_i(S)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(I1) $V_i\ge Q_i-\delta$ by Lemma~\ref{lem:dev}(b); $|Q_i-\hQ_i|\le1.29\,ne$ because the reward of quitting has range $1.29$; $\hQ_i\ge-1.02\,\hat\Prob(\text{some opponent quits})\ge-1.02\,\hT$; and $\delta+1.29\,ne\le E$.
+
+(I2) From the definitions of $C_i$ and $Q_i$, exactly $\pi^{-i}(\varnothing)V_i'=(C_i-Q_i)+X$ with $X=\sum_{S\ne\varnothing}\pi^{-i}(S)\Delta_i(S)$; the term $S=\varnothing$ vanishes since $r_i(\{i\})=0$. Let $\widehat X$ be the same sum with $\hat\pi^{-i}$; then $\widehat X=\hat\pi^{-i}(\varnothing)\hPhi_i$, $|X-\widehat X|\le6.5\,ne$ (the function equal to $\Delta_i(S)$ for $S\ne\varnothing$ and to $0$ for $S=\varnothing$ has range at most $6.5$), $|\widehat X|\le5.21$, $|\pi^{-i}(\varnothing)-\hat\pi^{-i}(\varnothing)|\le ne$, and both survival factors are at least $0.01^{n-1}$. Since $p_i\in[e,0.99]$, Lemma~\ref{lem:dev}(b) gives $Q_i-C_i\le100\,\delta\le e$ and $C_i-Q_i\le\delta/e=e$, so $|C_i-Q_i|\le e$. Therefore
+\[
+|V_i'-\hPhi_i|\le100^{n-1}(e+6.5\,ne)+5.21\,ne\,100^{2n-2}\le13\,n\,100^{2n-2}e\le E.
+\]
+(I3) In the second identity of \eqref{eq:VQC} the function equal to $r_i(S)$ for $S\ne\varnothing$ and to $V_i'$ for $S=\varnothing$ has range at most $5.21$. So $V_i=\sum_{S\ne\varnothing}\hat\pi(S)r_i(S)+\hat\pi(\varnothing)V_i'+\eta$ with $|\eta|\le5.21\,ne$. Since $\hat\pi(S)=\hz^S/\hG$ for $S\subseteq\hA$ and $\hat\pi(\varnothing)=1/\hG$, multiplying by $\hG$ gives $|V_i'-(\hG V_i-\hB_i)|\le5.21\,ne\,100^n\le E$.
+\end{proof}
+
+\subsection{The every-phase bound}\label{sec:allphase}
+
+\begin{lemma}[Approximate growth of the largest loss]\label{lem:C}
+At every date $t$, $P_{t+1}\ge(1+\hh(t)/5)P_t-7E$, and therefore $P_{t+1}\ge(1+h(t)/5)P_t-8E$.
+\end{lemma}
+
+\begin{proof}
+Write $P=P_t$, $P'=P_{t+1}$ and $\mu=1+\hh/5\le1.2$, and note $\hG\ge1+\hh\ge\mu$. If $P=0$ there is nothing to prove. Otherwise let $i$ attain $V_i=-P$. We distinguish cases by $\hA$, with $k=|\hA|$.
+
+(a) $k\ge3$. By (I2) and \eqref{eq:coef}, each $\hz_l$ ($l\in\hA$) appears in $\sum_{i'\in\hA}(-\hPhi_{i'})$ with coefficient at least $5.12$ for the at least $k-2$ players $i'\in\hA\setminus\{l,l-1\}$ and at least $-1.29$ for $i'=l-1$, and the terms of degree two or more are nonnegative. So $P'\ge\max_{i'\in\hA}(-V_{i'}')\ge\frac{5.12(k-2)-1.3}{k}\hT-E\ge1.27\,\hT-E$, since the fraction increases with $k$. With (I1), $P'\ge\frac{1.27}{1.02}(P-E)-E\ge1.2P-2.3E$.
+
+(b) $\hA=\{r,s\}$ with $s\notin\{r-1,r+1\}$. Then $\hPhi_r=\hz_s\Delta_r(\{s\})\le-5.12\,\hz_s$ and symmetrically, so $P'\ge5.12M-E$ with $M=\max(\hz_r,\hz_s)$; with $P\le2.04M+E$ from (I1), $P'\ge2.5P-3.6E$.
+
+(c) $\hA=\{r,s\}$ with $s=r+1$ (the case $r=s+1$ is symmetric). Then $\hPhi_s=\hz_r\Delta_s(\{r\})\le-5.12\,\hz_r$, so $P'\ge5.12\,\hz_r-E$. If $i=r$: $\hQ_r=\hat p_su_r\ge0$, so by (I1) $P\le E$ and $P'\ge0\ge\mu P-1.2E$. If $i=s$: $\hQ_s=\hat p_r\,r_s(\{r,s\})\ge-1.02\,\hz_r$, so $P\le1.02\,\hz_r+E$ and $P'\ge5P-6.1E$. If $i\notin\hA$: $\hB_i=\hz_r\,r_i(\{r\})+\hz_s\,r_i(\{s\})+\hz_r\hz_s\,r_i(\{r,s\})$ with $r_i(\{s\})\ge4.14$ (as $s=i+1$ would mean $i=r$), $r_i(\{r\})\ge-1.02$ and $r_i(\{r,s\})\ge0.04$. If $\hB_i\ge0$, (I3) gives $V_i'\le\hG V_i+E$, that is, $P'\ge\hG P-E\ge\mu P-E$. If $\hB_i<0$, then $\hz_s<0.2464\,\hz_r$, $P\le1.02\,\hT+E\le1.272\,\hz_r+E$, and $P'\ge4P-5.1E$.
+
+(d) $\hA=\{j\}$. Then $\hQ_j=0$ and $\hQ_{j-1}=\hat p_ju_{j-1}\ge0$, so if $i\in\{j,j-1\}$, then $P\le E$ and $P'\ge0\ge\mu P-1.2E$. Otherwise $\hB_i=\hz_j\,r_i(\{j\})\ge0$ and $P'\ge\hG P-E$.
+
+(e) $\hA=\varnothing$. Then $\hG=1$ and $\hB=0$, so $P'\ge P-E$.
+
+In every case $P'\ge\mu P-7E$. Finally $0\le h(t)-\hh(t)\le\sum_{k\notin\hA}p_k(t)\le ne\le E$ and $P\le1.02$, so $(1+\hh(t)/5)P\ge(1+h(t)/5)P-0.21E$.
+\end{proof}
+
+\begin{lemma}[The largest loss is small]\label{lem:D}
+For every date $t$, $P_t\le\bar P:=8(1+5/h_0)KE\le10536\,nKE$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu_s=1+h(s)/5\ge1$ and $\Theta=\prod_{s=t}^{t+K-1}\mu_s\ge1+\frac15\sum_{s=1}^Kh(s)\ge1+h_0/5$. Iterating Lemma~\ref{lem:C} over one period from $t$ and using $P_{t+K}=P_t$, we get $P_t\ge\Theta P_t-8E\sum_{s}\prod_{s<r<t+K}\mu_r\ge\Theta P_t-8EK\Theta$. Hence $P_t\le8EK\Theta/(\Theta-1)\le8EK(1+5/h_0)$, and $5/h_0\le1316\,n$.
+\end{proof}
+
+Put $\beta:=\bar P+E\le10537\,nKE=10537\,n^2K\,100^{2n}e$. A player is \emph{large} at a date if its quit probability there exceeds $\beta$. Since $\beta\ge E\ge e$, large players are retained.
+
+\begin{lemma}[One large player per date]\label{lem:E}
+At every date at most one player is large.
+\end{lemma}
+
+\begin{proof}
+$P_{t+1}\le\bar P$ by Lemma~\ref{lem:D}. In case (a) of Lemma~\ref{lem:C}, $\hT\le(\bar P+E)/1.27<\beta$, so no retained player is large. In case (b), $M\le(\bar P+E)/5.12<\beta$. In case (c), $\hz_r\le(\bar P+E)/5.12$, so only $s$ can be large. In cases (d) and (e) at most one player is retained. Players that are not retained have probability less than $e\le\beta$.
+\end{proof}
+
+\begin{lemma}[Two different large players]\label{lem:F}
+Assume $nK\beta\le0.1\,h_0$. Then the largest quit probability $p^*=p_j(t^*)$, where by periodicity we take $K<t^*\le2K$, satisfies $p^*\ge\Sigma_0/(nK)>\beta$, and some player other than $j$ is large at some date.
+\end{lemma}
+
+\begin{proof}
+$p^*\ge\Sigma_0/(nK)$ by Lemma~\ref{lem:B}, and $\beta\le0.1\,h_0/(nK)<\Sigma_0/(nK)$ because $h_0\le\Sigma_0$. Suppose that only $j$ is ever large. In each period the other players' quit probabilities sum to at most $(n-1)K\beta$, and from every date play ends within a period with probability at least $h_0$. So the final set of quitters differs from $\{j\}$ with probability at most $\sum_{r\ge0}(1-h_0)^r(n-1)K\beta\le(n-1)K\beta/h_0\le0.1$. Hence $V_{j-1}(t)\le-0.98+5.17\,nK\beta/h_0\le-0.46$ for every $t$, so $P_t\ge0.46>\beta\ge\bar P$, against Lemma~\ref{lem:D}.
+\end{proof}
+
+\begin{lemma}[The chain]\label{lem:G}
+Assume $nK\beta\le0.1\,h_0$. Then $p^*\le75\,n\,\beta\,545^{K-1}$.
+\end{lemma}
+
+\begin{proof}
+For $K=1$, Lemmas~\ref{lem:E} and~\ref{lem:F} contradict each other, so $K\ge2$. By Lemmas~\ref{lem:E} and~\ref{lem:F} there is a date $t_i$ with $t^*-K<t_i<t^*$ at which a player $i\ne j$ is large; take the last such date before $t^*$. At every date strictly between $t_i$ and $t^*$ every player other than $j$, including $i$, has probability at most $\beta$, and at $t_i$ all players other than $i$ have probability at most $\beta$ (Lemma~\ref{lem:E}). Note that $n\beta\le0.1$.
+
+\emph{Start.} At $t_i$ player $i$ is retained, and every other retained player has odds at most $\beta/(1-\beta)\le1.12\,\beta$. So $|\hPhi_i|\le5.21\bigl(\prod_{k\in\hA\setminus\{i\}}(1+\hz_k)-1\bigr)\le5.21(\exp(\xi)-1)$ with $\xi=1.12(n-1)\beta\le0.112$; since $\exp(\xi)-1\le\xi(1+\xi)$ for $0\le\xi\le1$, $|\hPhi_i|\le5.21\cdot1.112\cdot1.12\,n\beta\le6.6\,n\beta$. By (I2), $x_{t_i+1}:=V_i(t_i+1)^+\le6.6\,n\beta+E\le7.6\,n\beta$.
+
+\emph{Step.} Let $t_i<t\le t^*$, write $p_j=p_j(t)<0.99$ and $x_t=V_i(t)^+$. Compare the date with the date at which only $j$ may quit: the sets of quitters differ with probability at most $(n-1)\beta$, so by the second identity of \eqref{eq:VQC}, $V_i(t)=p_jr_i(\{j\})+(1-p_j)V_i(t+1)+\eta$ with $|\eta|\le5.21\,n\beta$, and $Q_i(t)\ge p_j\,r_i(\{i,j\})-5.21\,n\beta$.
+
+If $j\ne i+1$: $r_i(\{j\})\ge4.14$, so $(1-p_j)V_i(t+1)\le x_t+5.21\,n\beta$, that is, $x_{t+1}\le100(x_t+5.21\,n\beta)$; and $4.14\,p_j\le x_t+P_{t+1}+5.21\,n\beta\le x_t+6.21\,n\beta$.
+
+If $j=i+1$: by Lemma~\ref{lem:dev}(b), $V_i(t)\ge Q_i(t)-\delta\ge0.23\,p_j-6.21\,n\beta$ (as $\delta\le\beta\le n\beta$), so $p_j\le4.35(x_t+6.21\,n\beta)$; and $(1-p_j)V_i(t+1)=V_i(t)+p_jm_i-\eta$ gives $x_{t+1}\le100(x_t+1.02\,p_j+5.21\,n\beta)\le544\,x_t+3277\,n\beta$.
+
+In both cases, with $y_t=x_t+7n\beta$: $p_j(t)\le5y_t$ and $y_{t+1}\le545\,y_t$.
+
+\emph{Conclusion.} $y_{t_i+1}\le14.6\,n\beta$ and $t^*-t_i-1\le K-2$, so $p^*\le5y_{t^*}\le5\cdot14.6\,n\beta\cdot545^{K-2}\le75\,n\beta\,545^{K-1}$.
+\end{proof}
+
+The step is the heart of the bound. After a date at which a player $i$ other than $j$ was large, the value of $i$ is of order $\beta$, and as long as it is small, $j$ cannot quit with a much larger probability: if $j$ favours $i$, then $i$ would gain by waiting, and if $j$ harms $i$, then $i$ would gain by quitting together with $j$, because $u_i\ge0.23$. Apart from the exclusion of $\delta=0$ through Theorem~\ref{thm:cube} in Section~\ref{sec:rounding}, this is the only place where $u_i>0$ is used in an essential way; on the boundary $u\equiv0$ the conclusion fails, by Theorem~\ref{thm:boundary}(b).
+
+\begin{theorem}[Every-phase regret]\label{thm:allphase}
+For every periodic profile of period $K$ of a game of $\cC_n$, the every-phase regret satisfies $\delta\ge\kappa_nK^{-4}545^{-2K}$, with $\kappa_n=10^{-12}n^{-10}10^{-8n}$.
+\end{theorem}
+
+\begin{proof}
+If \eqref{eq:smalldelta} fails, $\delta>\delta_*\ge10^{-4}/n>\kappa_n$. If $nK\beta>0.1\,h_0$, then $10537\,n^3K^2100^{2n}e>0.00038/n$, so $e>3.6\cdot10^{-8}n^{-4}K^{-2}10^{-4n}$ and $\delta=e^2>10^{-15}n^{-8}K^{-4}10^{-8n}$, which exceeds the bound. Otherwise Lemmas~\ref{lem:F} and~\ref{lem:G} give $0.0039/(n^2K)\le75\,n\beta\,545^{K-1}\le7.91\cdot10^5n^3K\,100^{2n}545^{K-1}e$, so $e\ge4.9\cdot10^{-9}n^{-5}K^{-2}10^{-4n}545^{-(K-1)}$ and $\delta\ge2.4\cdot10^{-17}\cdot545^2\,n^{-10}K^{-4}10^{-8n}545^{-2K}\ge\kappa_nK^{-4}545^{-2K}$.
+\end{proof}
+
+This is the form $\delta\ge c_1m^{-4}\gamma^{-m}$ of Theorem~6.4 of \hyperlink{cite.atashbar2026c}{Atashbar} (\hyperlink{cite.atashbar2026c}{2026c}), with $c_1=\kappa_n$ and $\gamma=545^2$ explicit.
+
+\subsection{Initial regret: proof of Theorem~\ref{thm:lower} and Corollary~\ref{cor:order}}\label{sec:initial}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+The bound on $\delta$ is Theorem~\ref{thm:allphase}. Let $\varepsilon=\reg(1)$. If $\varepsilon\ge\delta_A\,100^{-nK}$, the bound holds, since $\delta_A\ge\kappa_n$. Otherwise let $t_1\le K$ be the first date with $p_k(t_1)\ge0.99$ for some $k$, if there is one. Every earlier date has all probabilities below $0.99$, so $\rho(t_1)\ge0.01^{n(t_1-1)}\ge100^{-nK}$, and Lemma~\ref{lem:dev}(c) gives $\reg(t_1)\le\varepsilon\,100^{nK}<\delta_A$, against Lemma~\ref{lem:A}. So there is no such date, $\rho(t)\ge100^{-nK}$ for all $t\le K$, and the every-phase regret is at most $\varepsilon\,100^{nK}$. Theorem~\ref{thm:allphase} gives $\varepsilon\,100^{nK}\ge\kappa_nK^{-4}545^{-2K}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:order}]
+Let $0<\varepsilon\le\kappa_n^2$ and let a periodic profile of period $K$ have initial regret at most $\varepsilon$. By Theorem~\ref{thm:lower} and $K^4\le \exp(4K)$, $\log(1/\varepsilon)\le\log(1/\kappa_n)+K(4+2\log545+n\log100)$, and $\log(1/\kappa_n)\le\frac12\log(1/\varepsilon)$. Hence $K\ge\log(1/\varepsilon)/\bigl(2(4+2\log545+n\log100)\bigr)\ge\log(1/\varepsilon)/(33.3+9.3n)$, because $\log545\le6.325$ and $\log100\le4.65$. A profile with regret at most $\varepsilon$ at every phase has initial regret at most $\varepsilon$, so $K_1(\varepsilon)\le K_*(\varepsilon)$. The upper bound is Theorem~\ref{thm:upper}, which applies because the normalized table of a game of $\cC_n$ lies in $\cS_n^0$ and $\kappa_n^2<\frac3{10}$.
+\end{proof}
+
+\begin{remark}[Scope of the lower bound]\label{rem:lowscope}
+The argument covers dates at which several players may quit, idle dates, quit probabilities near $0$ or $1$, periods that are not multiples of $n$, and profiles whose first period ends play with probability close to one; the last cost the factor $100^{nK}$, which stays inside the exponential rate. The deviations used are quitting at one date, continuing at one date and then following the profile, never quitting (only in Lemma~\ref{lem:B}), and their splices with the profile before a date (Lemma~\ref{lem:dev}(c)). The bound is proved for profiles that are periodic from the first date; profiles with a nonperiodic beginning and profiles that are not periodic are not covered. The designated rewards enter through $u_i\ge0.23$ in Lemma~\ref{lem:G}, through $u_{j-1}+m_{j-1}\ge1.21$ in Lemma~\ref{lem:A}, and through Theorem~\ref{thm:cube}, which excludes $\delta=0$ in Section~\ref{sec:rounding}.
+\end{remark}
+
+\section{The programs}\label{sec:code}
+
+The theorems rest on the written proofs. Five programs compute examples and check the numerical constants in exact rational arithmetic: every reward, quit probability, value and regret is a \texttt{fractions.Fraction}, and every test is an exact comparison. Decimal numbers in the outputs are rounded and serve only for display. The programs are in the folder \texttt{code} of the repository named in Section~\ref{sec:how}, with their saved outputs in \texttt{code/outputs}; they use only the standard library of Python, and no program reads or writes a file or uses the network. All of them evaluate periodic profiles, possibly after a beginning that is played once, against every deviation: against a periodic profile the gain of quitting at a date $k$ periods later than a date $\tau$, measured against never quitting, is the gain at $\tau$ multiplied by the $k$-th power of the opponents' survival over one period, so it suffices to compare the quit dates of one period with never quitting.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \texttt{check\_four\_player\_example.py} takes the four-player centre of the cube (normalized: adverse solo reward $-1$, favourable solo reward $\frac{25}6$, designated reward $\frac14$, other quitter rewards $-1$, rewards $\frac3{50}$ of a player who continues while two or more quit, and $-1$ for perpetual continuation), whose block survival is $\frac15$. For $N=1,3,8,15$ it builds the profile of Proposition~\ref{prop:upper} and checks that it has $4(N+1)$ dates and regret exactly $4^{-(N+1)}$ at every phase; with designated reward $0$ it checks that the cycle of four dates has regret $0$ at every phase. It also asserts the bounds $\frac{147}{775}>\frac3{31}$ and $\frac{4743}{16561}<\frac{12}{31}$ of Lemma~\ref{lem:map}, the bound $\lambda<\frac13$, the identity $\frac{7/6}{11/10}=\frac{35}{33}$ and $L(\frac15+\frac1{25})=1$.
+\item \texttt{check\_scalars.py} checks every numerical inequality used in the proofs of Sections~\ref{sec:exact} to~\ref{sec:lower} at the endpoints of the intervals, where each expression is monotone in each entry: the coefficients of Lemma~\ref{lem:odds}, the ratios of Lemma~\ref{lem:min}, the constants of Lemma~\ref{lem:map} and of \eqref{eq:ratio}, the guard $\frac3{10}\cdot3<\frac{49}{50}$ of Proposition~\ref{prop:upper}, the normalized intervals of the cube, and the constants of Lemmas~\ref{lem:A} to~\ref{lem:G}, Theorem~\ref{thm:allphase} and Corollary~\ref{cor:order}. Where $n$ enters, it checks $4\le n\le199$; the proofs give the general case. Exponentials and logarithms are bounded by exact partial sums of the exponential series.
+\item \texttt{check\_upper\_bound.py} builds the profile of Proposition~\ref{prop:upper} for $N=0,\dots,10$ in three symmetric games: the four-player centre; for $n=5$ and $n=6$, the game of the cube with adverse solo reward $-1$ and favourable solo reward $L'$ chosen within $\frac1{100}$ of $L$ so that the solution of \eqref{eq:balance} is the rational number $\frac{39}{200}$, respectively $\frac{97}{500}$; and, for $N\le6$, the centres for $n=5$ and $n=6$, whose solution of \eqref{eq:balance} is irrational and is replaced by a rational number within $10^{-40}$. It prints the number of dates of a period, the exact initial regret, the largest gain of a single quit or continuation weighted by the reach probability, and the exact every-phase regret, each multiplied by $4^N$. In the first two kinds of games the every-phase regret is exactly $\frac14 4^{-N}$ for $N\ge1$, with exactly $n(N+1)$ dates; at the centres for $n=5,6$ and $1\le N\le6$ it differs from $\frac144^{-N}$ by less than $10^{-36}$, because of the rational approximation.
+\item \texttt{check\_boundary.py} takes designated rewards $0$ and $n=4,5,6$: the symmetric games above, and two seeded games of the sector for each $n$ whose adverse solo rewards are chosen so that the solution of \eqref{eq:balance} is rational. For the cycle with one date per block it checks that every active player is indifferent between quitting and continuing, that all values are nonnegative, that each player has value $0$ at its own block and at the next one, and that the regret is $0$ at every phase; it checks regret $0$ when the blocks are cut into three dates each and when idle dates are inserted; it checks that a first block with survival $s^*_0+d$ followed by the periodic cycle has initial regret $0$ for $d\in\{0,10^{-4},10^{-2}\}$ and positive regret for $d\in\{-10^{-4},-10^{-2}\}$; that changing the survival of one later block once, by $\pm10^{-3}$, gives positive regret; and that the same cycle with designated rewards $\frac14$ has positive regret.
+\item \texttt{check\_cube\_points.py} takes nine seeded games of the raw cube, three for each of $n=4,5,6$, with every payoff that is used checked to lie within $\frac1{100}$ of the raw centre and adverse solo rewards chosen so that the solution of \eqref{eq:balance} is rational. For each game it computes the every-phase regret of the cycle with one date per block, of the profiles of Proposition~\ref{prop:upper} for $N=0,\dots,6$ (positive, and at most $\frac3{10}4^{-N}$; multiplied by $4^N$ it equals $\max_iu_i$ for $N\ge1$), and the least initial regret of the stationary symmetric profiles with quit probability $p\in\{0,10^{-6},\frac1{100},\frac2{100},\dots,\frac{99}{100}\}$; all are positive.
+\end{itemize}
+
+The programs support the regret values of Remark~\ref{rem:centre}, the values $\delta_N$ of Proposition~\ref{prop:upper} in the games listed, the equilibria of Theorem~\ref{thm:boundary}(b) and the first-block condition in the games listed, and every numerical constant of the proofs. They do not prove Theorem~\ref{thm:boundary}(a) or (c), Theorem~\ref{thm:cube}, Theorem~\ref{thm:lower} or Corollary~\ref{cor:order}: no finite computation can exclude all profiles, and the programs evaluate finitely many profiles in finitely many games. Games of the sector with an irrational solution of \eqref{eq:balance}, other than the two centres, and numbers of players above six are not computed.
+
+\section{What is not claimed}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item The results are about the sector $\cS_n^0$ of Definition~\ref{def:sector}, its part $\cS_n$, and the raw cube $\cC_n$. No other game is classified. The intervals of the sector and the radius $\frac1{100}$ of the cube are those for which the estimates were carried out; they are not claimed to be the largest possible.
+\item The absence of exact equilibrium is proved on $\cS_n$ for tables with some positive designated reward, in particular on the raw cube. Nothing is said about tables outside the sector, about tables in which some $u_i$ is negative, or about the case in which no player prefers quitting alone to perpetual continuation; in that case, if all $d_i\ge0$, the profile in which nobody ever quits is an exact equilibrium, and Theorem~\ref{thm:boundary}(c) is not claimed.
+\item The lower bound of Theorem~\ref{thm:lower} is proved for the raw cube only, and for profiles that are periodic from the first date. It is not a statement about profiles that are periodic only from a later date, or about profiles that are not periodic. Its constants are what the proof gives and are crude, and the ratio of the bounds of Corollary~\ref{cor:order} grows like $n^2$. No positive lower bound on the regret over all profiles is claimed, and by Theorem~\ref{thm:upper} none holds.
+\item The constructions of Theorem~\ref{thm:upper} are those of Proposition~1 of Part~2 (\hyperlink{cite.atashbar2026b}{Atashbar}, \hyperlink{cite.atashbar2026b}{2026b}), with $n$ blocks; the reduction to single quits is its Lemma~3. The existence of approximate equilibria for $n=4$ is stated in the note of \hyperlink{cite.gershuni2026a}{Gershuni} (\hyperlink{cite.gershuni2026a}{2026a}), and the existence of a periodic exact equilibrium on the boundary for $n=4$ follows from Theorem~1 of Part~8 (\hyperlink{cite.atashbar2026d}{Atashbar}, \hyperlink{cite.atashbar2026d}{2026d}). The method of the growing loss is that of Part~1 (\hyperlink{cite.atashbar2026a}{Atashbar}, \hyperlink{cite.atashbar2026a}{2026a}) and Part~5 (\hyperlink{cite.atashbar2026c}{Atashbar}, \hyperlink{cite.atashbar2026c}{2026c}), and the scheme of the lower bound is that of Part~5. Results of the same kind for other classes of games, an open set without exact equilibrium and periods of order $\log(1/\varepsilon)$, are in Part~5 and in the note of \hyperlink{cite.gershuni2026b}{Gershuni} (\hyperlink{cite.gershuni2026b}{2026b}). These are not claimed as new; the proofs in the notes of E.~Gershuni have not been verified by us, and ours do not depend on them.
+\item The results are about exact Nash equilibria and regret in independent strategies. They do not cover correlated strategies, strategies that depend on public signals, or limits in continuous time.
+\item The programs check examples and the numerical constants (Section~\ref{sec:code}). The theorems rest on the written proofs, which contain no computer-assisted step.
+\item The results have not yet been peer reviewed.
+\end{itemize}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorem~\ref{thm:boundary} is proved in Section~\ref{sec:exact}, Theorem~\ref{thm:cube} in Section~\ref{sec:cube}, Theorem~\ref{thm:upper} in Section~\ref{sec:upper}, and Theorem~\ref{thm:lower} and Corollary~\ref{cor:order} in Section~\ref{sec:lower}, with Theorem~\ref{thm:allphase} as the main step. The proofs contain no computer-assisted step; their numerical inequalities are comparisons of rational and decimal numbers that can be checked by hand, and they are also checked in exact arithmetic by \texttt{check\_scalars.py}. The regret values of Remark~\ref{rem:centre} and the examples of Section~\ref{sec:code} are exact computations at chosen games. Quoted and not proved here: the results of the works discussed in Section~\ref{sec:lit}, among them the statements of the notes of E.~Gershuni, whose proofs we have not verified; no proof in this paper uses them or the earlier parts of the series, whose relation to the present results is described in Section~\ref{sec:lit}. There is no conjecture.
+
+\textbf{Limits:} The limits are listed in Section~\ref{sec:limits}. In short: the results concern one family of tables, the sector and the raw cube, and classify no other game; the lower bound is for profiles that are periodic from the first date and for the raw cube, with crude constants; the method, the scheme of the lower bound and the profiles of the upper bound come from earlier parts of the series, and the existence of approximate equilibria for four players from a note of E.~Gershuni; the equilibria excluded are exact and in independent strategies; and the programs check examples and constants, not theorems.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python and are at \url{https://github.com/tatashbar/quitting-games-cyclic-boundary-logarithmic-periods}, in the folder \texttt{code}. The file \texttt{code/README.md} gives the command of each program, the statement that it supports and its run time. The saved output of each program is in the folder \texttt{code/outputs}, under the name of the program with the ending \texttt{.txt}. Section~\ref{sec:code} describes what each program checks.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{akrs2024}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock Absorption paths and equilibria in quitting games.
+\newblock \emph{Mathematical Programming}, 203\penalty0 (1--2):\penalty0
+  735--762, 2024.
+\newblock \doi{10.1007/s10107-022-01807-6}.
+
+\bibitem{akrs2026}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock The {APS} approach for undiscounted quitting games.
+\newblock \emph{International Journal of Game Theory}, 55\penalty0 (1), article
+  19, 2026.
+\newblock \doi{10.1007/s00182-026-00982-6}.
+
+\bibitem{atashbar2026a}
+T. Atashbar.
+\newblock A finite certificate for exact-equilibrium nonexistence in cyclic
+  quitting games.
+\newblock Part~1 of a series on undiscounted quitting games, 2026a.
+\newblock \url{https://github.com/tatashbar/quitting-games-nonexistence-certificate}.
+\newblock \doi{10.5281/zenodo.25037246}.
+
+\bibitem{atashbar2026b}
+T. Atashbar.
+\newblock Logarithmic-period approximation in tournament quitting games.
+\newblock Part~2 of a series on undiscounted quitting games, 2026b.
+\newblock \url{https://github.com/tatashbar/tournament-quitting-games-logarithmic-period}.
+\newblock \doi{10.5281/zenodo.25039623}.
+
+\bibitem{atashbar2026c}
+T. Atashbar.
+\newblock Exact nonexistence and logarithmic periods in forked quitting games.
+\newblock Part~5 of a series on undiscounted quitting games, 2026c.
+\newblock \url{https://github.com/tatashbar/quitting-games-forked-nonexistence}.
+\newblock \doi{10.5281/zenodo.25072200}.
+
+\bibitem{atashbar2026d}
+T. Atashbar.
+\newblock The rank boundary for periodic equilibrium in quitting games.
+\newblock Part~8 of a series on undiscounted quitting games, 2026d.
+\newblock \url{https://github.com/tatashbar/quitting-games-rank-boundary}.
+\newblock \doi{10.5281/zenodo.25080276}.
+
+\bibitem{atashbar2026e}
+T. Atashbar.
+\newblock Exact equilibrium and infinite clocks in three-player quitting games.
+\newblock Part~10 of a series on undiscounted quitting games, 2026e.
+\newblock \url{https://github.com/tatashbar/quitting-games-infinite-clocks}.
+\newblock \doi{10.5281/zenodo.25102385}.
+
+\bibitem{atashbar2026f}
+T. Atashbar.
+\newblock Finite stopping calendars in controlled stochastic games.
+\newblock 2026f.
+\newblock \url{https://github.com/tatashbar/finite-stopping-calendars-controlled-stochastic-games}.
+\newblock \doi{10.5281/zenodo.25106403}.
+
+\bibitem{ftv1997}
+J. Flesch, F. Thuijsman, and O.~J. Vrieze.
+\newblock Cyclic {Markov} equilibria in stochastic games.
+\newblock \emph{International Journal of Game Theory}, 26\penalty0
+  (3):\penalty0 303--314, 1997.
+\newblock \doi{10.1007/BF01263273}.
+
+\bibitem{gershuni2026a}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/exports/NO_MUTUALLY_NEGATIVE_SINGLETON_PAIR_UNIFORM_EQUILIBRIUM.md}
+  at commit 5ecc8b8, 23 October 2026a.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026b}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/exports/ALL_FOUR_FIRST_QUITTERS_AND_UNBOUNDED_JOINT_DATES.md}
+  at commit cead5ed, 18 November 2026b.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026c}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/exports/NONMATCHING_PAIR_LIMIT_RETURN_UNIFORM_EQUILIBRIUM.md}
+  at commit de17988, 17 November 2026c.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026d}
+E. Gershuni.
+\newblock Notes in the GitHub repository elazarg/UniformEquilibrium, files
+  \nolinkurl{math/exports/LARGER_EIGENVALUE_SIGNED_FOUR_CYCLE_UNIFORM_PAYOFF.md}
+  at commit 2a62955, 6 October 2026;
+  \nolinkurl{math/exports/CYCLIC_FAVORITE_PAIRS_UNIFORM_EQUILIBRIUM.md}
+  at commit 9b8112c, 15 November 2026; and
+  \nolinkurl{math/exports/UNIFORM_EQUILIBRIUM_WHEN_PARTNERS_JOIN_A_FOUR_DATE_QUITTING_CYCLE.md}
+  at commit 7a6de4a, 18 November 2026d.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026e}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/exports/ALL_FOUR_PLAYER_SINGLETON_PATHS_HAVE_A_FINITE_TEST.md}
+  at commit fc597a1, 18 November 2026e.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{simon2007}
+R.~S. Simon.
+\newblock The structure of non-zero-sum stochastic games.
+\newblock \emph{Advances in Applied Mathematics}, 38\penalty0 (1):\penalty0
+  1--26, 2007.
+\newblock \doi{10.1016/j.aam.2006.07.002}.
+
+\bibitem{solan1999}
+E. Solan.
+\newblock Three-player absorbing games.
+\newblock \emph{Mathematics of Operations Research}, 24\penalty0 (3):\penalty0
+  669--698, 1999.
+\newblock \doi{10.1287/moor.24.3.669}.
+
+\bibitem{solan2001}
+E. Solan.
+\newblock The dynamics of the {Nash} correspondence and $n$-player stochastic
+  games.
+\newblock \emph{International Game Theory Review}, 3\penalty0 (4):\penalty0
+  291--299, 2001.
+\newblock \doi{10.1142/S0219198901000488}.
+
+\bibitem{ss2020}
+E. Solan and O.~N. Solan.
+\newblock Quitting games and linear complementarity problems.
+\newblock \emph{Mathematics of Operations Research}, 45\penalty0 (2):\penalty0
+  434--454, 2020.
+\newblock \doi{10.1287/moor.2019.0996}.
+
+\bibitem{sv2001}
+E. Solan and N. Vieille.
+\newblock Quitting games.
+\newblock \emph{Mathematics of Operations Research}, 26\penalty0 (2):\penalty0
+  265--285, 2001.
+\newblock \doi{10.1287/moor.26.2.265.10549}.
+
+\bibitem{sv2003}
+E. Solan and N. Vieille.
+\newblock Quitting games -- {An} example.
+\newblock \emph{International Journal of Game Theory}, 31\penalty0
+  (3):\penalty0 365--381, 2003.
+\newblock \doi{10.1007/s001820200125}.
+
+\end{thebibliography}
+
+\end{document}

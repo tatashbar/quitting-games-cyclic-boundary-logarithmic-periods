@@ -1,0 +1,57 @@
+$ python3 check_cube_points.py
+-- n=4, cube point seed 11: u = 0.2463, 0.2474, 0.2524, 0.2462; s = 0.200656, 0.200809, 0.201340, 0.198712
+   (1) one-row block cycle: every-phase regret 0.202233
+   (2) Proposition 6.1 profile, every-phase regret * 4^N, N=0..6: 0.202233, 0.252385, 0.252385, 0.252385, 0.252385, 0.252385, 0.252385
+   (3) stationary symmetric: smallest initial regret 0.611546 at p=1/1000000
+   (4) all used raw entries inside the cube: True
+   all as stated: True
+-- n=4, cube point seed 12: u = 0.2424, 0.2577, 0.2483, 0.2432; s = 0.200396, 0.200654, 0.198785, 0.199448
+   (1) one-row block cycle: every-phase regret 0.206501
+   (2) Proposition 6.1 profile, every-phase regret * 4^N, N=0..6: 0.206501, 0.257735, 0.257735, 0.257735, 0.257735, 0.257735, 0.257735
+   (3) stationary symmetric: smallest initial regret 0.613192 at p=1/1000000
+   (4) all used raw entries inside the cube: True
+   all as stated: True
+-- n=4, cube point seed 13: u = 0.2605, 0.2465, 0.2433, 0.2534; s = 0.199101, 0.199891, 0.200076, 0.200854
+   (1) one-row block cycle: every-phase regret 0.208392
+   (2) Proposition 6.1 profile, every-phase regret * 4^N, N=0..6: 0.208392, 0.260455, 0.260455, 0.260455, 0.260455, 0.260455, 0.260455
+   (3) stationary symmetric: smallest initial regret 0.612025 at p=1/1000000
+   (4) all used raw entries inside the cube: True
+   all as stated: True
+-- n=5, cube point seed 11: u = 0.2518, 0.2566, 0.2497, 0.2554, 0.2426; s = 0.194477, 0.193865, 0.195078, 0.194168, 0.196025
+   (1) one-row block cycle: every-phase regret 0.206511
+   (2) Proposition 6.1 profile, every-phase regret * 4^N, N=0..6: 0.206511, 0.256560, 0.256560, 0.256560, 0.256560, 0.256560, 0.256560
+   (3) stationary symmetric: smallest initial regret 0.575890 at p=1/1000000
+   (4) all used raw entries inside the cube: True
+   all as stated: True
+-- n=5, cube point seed 12: u = 0.2550, 0.2573, 0.2433, 0.2404, 0.2599; s = 0.194602, 0.194362, 0.193958, 0.194533, 0.194693
+   (1) one-row block cycle: every-phase regret 0.209343
+   (2) Proposition 6.1 profile, every-phase regret * 4^N, N=0..6: 0.209343, 0.259925, 0.259925, 0.259925, 0.259925, 0.259925, 0.259925
+   (3) stationary symmetric: smallest initial regret 0.576612 at p=1/1000000
+   (4) all used raw entries inside the cube: True
+   all as stated: True
+-- n=5, cube point seed 13: u = 0.2437, 0.2465, 0.2475, 0.2537, 0.2492; s = 0.194309, 0.194773, 0.193788, 0.195143, 0.195602
+   (1) one-row block cycle: every-phase regret 0.204076
+   (2) Proposition 6.1 profile, every-phase regret * 4^N, N=0..6: 0.204076, 0.253700, 0.253700, 0.253700, 0.253700, 0.253700, 0.253700
+   (3) stationary symmetric: smallest initial regret 0.575660 at p=1/1000000
+   (4) all used raw entries inside the cube: True
+   all as stated: True
+-- n=6, cube point seed 11: u = 0.2546, 0.2506, 0.2465, 0.2508, 0.2466, 0.2388; s = 0.193881, 0.194238, 0.195015, 0.193494, 0.194216, 0.192815
+   (1) one-row block cycle: every-phase regret 0.205127
+   (2) Proposition 6.1 profile, every-phase regret * 4^N, N=0..6: 0.205127, 0.254575, 0.254575, 0.254575, 0.254575, 0.254575, 0.254575
+   (3) stationary symmetric: smallest initial regret 0.522518 at p=1/1000000
+   (4) all used raw entries inside the cube: True
+   all as stated: True
+-- n=6, cube point seed 12: u = 0.2457, 0.2591, 0.2622, 0.2435, 0.2623, 0.2583; s = 0.193470, 0.194841, 0.193224, 0.193310, 0.195083, 0.192313
+   (1) one-row block cycle: every-phase regret 0.211856
+   (2) Proposition 6.1 profile, every-phase regret * 4^N, N=0..6: 0.211856, 0.262300, 0.262300, 0.262300, 0.262300, 0.262300, 0.262300
+   (3) stationary symmetric: smallest initial regret 0.523031 at p=1/1000000
+   (4) all used raw entries inside the cube: True
+   all as stated: True
+-- n=6, cube point seed 13: u = 0.2565, 0.2425, 0.2522, 0.2527, 0.2453, 0.2558; s = 0.193278, 0.193997, 0.194625, 0.194069, 0.193164, 0.194430
+   (1) one-row block cycle: every-phase regret 0.206732
+   (2) Proposition 6.1 profile, every-phase regret * 4^N, N=0..6: 0.206732, 0.256490, 0.256490, 0.256490, 0.256490, 0.256490, 0.256490
+   (3) stationary symmetric: smallest initial regret 0.522653 at p=1/1000000
+   (4) all used raw entries inside the cube: True
+   all as stated: True
+ALL CUBE-POINT CHECKS PASS: True
+run time 18.6 s

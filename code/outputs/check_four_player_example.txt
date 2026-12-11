@@ -1,0 +1,6 @@
+$ python3 check_four_player_example.py
+N=1: 8 rows, all-phase regret 1/16
+N=3: 16 rows, all-phase regret 1/256
+N=8: 36 rows, all-phase regret 1/262144
+N=15: 64 rows, all-phase regret 1/4294967296
+Zero winning-edge boundary: exact four-row cycle.
